@@ -80,7 +80,7 @@ const PropertyListings = () => {
   const [activeFilter, setActiveFilter] = useState("rent");
 
   return (
-    <section className="py-20 px-6 bg-secondary/30">
+    <section className="py-20 px-6 bg-[#F5F5F5]">
       <div className="container mx-auto">
         <div className="text-center mb-12 animate-slide-up">
           <h2 className="text-4xl font-bold mb-4">Based on your location</h2>
