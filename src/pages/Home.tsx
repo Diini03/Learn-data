@@ -3,19 +3,23 @@ import Hero from "@/components/Hero";
 import PropertyListings from "@/components/PropertyListings";
 import Countries from "@/components/Countries";
 import About from "@/components/About";
-import Background3D from "@/components/Background3D";
+import LatestProperties from "@/components/LatestProperties";
+import FindPlace from "@/components/FindPlace";
+import Footer from "@/components/Footer";
 
 const Home = () => {
   return (
     <div className="relative min-h-screen">
-      <Background3D />
       <Header />
-      <main className="relative z-10">
+      <main className="relative">
         <Hero />
         <PropertyListings />
         <Countries />
         <About />
+        <LatestProperties />
+        <FindPlace />
       </main>
+      <Footer />
     </div>
   );
 };
