@@ -132,47 +132,52 @@ const PropertyListings = () => {
           {properties.map((property, index) => (
             <Card
               key={property.id}
-              className="overflow-hidden group hover:shadow-2xl transition-all duration-500 animate-fade-in border-0"
+              className="overflow-hidden group bg-card hover:shadow-[var(--card-hover)] transition-all duration-300 animate-fade-in"
               style={{ animationDelay: `${index * 100}ms` }}
             >
-              <div className="relative overflow-hidden">
+              <div className="relative overflow-hidden h-64">
                 <img
                   src={property.image}
                   alt={property.name}
-                  className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 {property.tag && (
-                  <Badge className="absolute top-4 left-4 bg-primary text-primary-foreground">
+                  <Badge className="absolute top-3 left-3 bg-secondary/90 backdrop-blur-sm text-secondary-foreground border-0 text-xs font-semibold px-3 py-1">
                     {property.tag}
                   </Badge>
                 )}
-                <button className="absolute top-4 right-4 w-10 h-10 rounded-full bg-background/90 flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors">
-                  <Heart className="w-5 h-5" />
+                <button className="absolute top-3 right-3 w-9 h-9 rounded-full bg-background/90 backdrop-blur-sm flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-all duration-300 shadow-sm">
+                  <Heart className="w-4 h-4" />
                 </button>
               </div>
 
-              <div className="p-6">
-                <div className="flex items-start justify-between mb-3">
-                  <div>
-                    <p className="text-2xl font-bold text-primary mb-1">{property.price}</p>
-                    <h3 className="text-xl font-semibold">{property.name}</h3>
-                  </div>
+              <div className="p-5">
+                <h3 className="text-2xl font-bold text-primary mb-3">
+                  {property.price}
+                </h3>
+                
+                <h4 className="text-lg font-bold mb-2 text-foreground">{property.name}</h4>
+                
+                <div className="flex items-start gap-2 mb-4">
+                  <svg className="w-4 h-4 mt-0.5 flex-shrink-0 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{property.address}</p>
                 </div>
 
-                <p className="text-sm text-muted-foreground mb-4">{property.address}</p>
-
-                <div className="flex items-center gap-4 text-sm text-muted-foreground border-t border-border pt-4">
-                  <div className="flex items-center gap-1">
-                    <BedDouble className="w-4 h-4" />
-                    <span>{property.beds}</span>
+                <div className="flex items-center gap-4 pt-3 border-t border-border/50">
+                  <div className="flex items-center gap-1.5">
+                    <BedDouble className="w-5 h-5 text-muted-foreground" />
+                    <span className="text-sm font-medium text-foreground">{property.beds}</span>
                   </div>
-                  <div className="flex items-center gap-1">
-                    <Bath className="w-4 h-4" />
-                    <span>{property.baths}</span>
+                  <div className="flex items-center gap-1.5">
+                    <Bath className="w-5 h-5 text-muted-foreground" />
+                    <span className="text-sm font-medium text-foreground">{property.baths}</span>
                   </div>
-                  <div className="flex items-center gap-1">
-                    <Maximize className="w-4 h-4" />
-                    <span>{property.sqft}</span>
+                  <div className="flex items-center gap-1.5">
+                    <Maximize className="w-5 h-5 text-muted-foreground" />
+                    <span className="text-sm font-medium text-foreground">{property.sqft}</span>
                   </div>
                 </div>
               </div>
