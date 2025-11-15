@@ -4,19 +4,19 @@ import heroBuilding from "@/assets/hero-building.jpg";
 
 const Hero = () => {
   return (
-    <section className="relative pt-32 pb-20 px-6 overflow-hidden">
+    <section className="relative pt-32 pb-20 px-6 overflow-hidden bg-[#2D2D2D]">
       <div className="container mx-auto">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left Content */}
           <div className="space-y-8 animate-slide-up">
-            <h1 className="text-5xl lg:text-6xl font-bold leading-tight">
+            <h1 className="text-5xl lg:text-6xl font-bold leading-tight text-white">
               Buy, rent, or sell your property easily
             </h1>
-            <p className="text-lg text-muted-foreground max-w-md">
+            <p className="text-lg text-white/80 max-w-md">
               A great platform to buy, sell, or even rent your properties without any commisions.
             </p>
             
-            <Button size="lg" className="animate-pulse">
+            <Button size="lg" className="bg-primary hover:bg-primary/90">
               Discover More
             </Button>
 
@@ -24,15 +24,15 @@ const Hero = () => {
             <div className="grid grid-cols-3 gap-8 pt-8">
               <div className="space-y-2">
                 <h3 className="text-3xl font-bold text-primary">300+</h3>
-                <p className="text-sm text-muted-foreground">Happy Clients</p>
+                <p className="text-sm text-white/70">Happy Client</p>
               </div>
               <div className="space-y-2">
-                <h3 className="text-3xl font-bold text-primary">500+</h3>
-                <p className="text-sm text-muted-foreground">Years since open</p>
+                <h3 className="text-3xl font-bold text-primary">900+</h3>
+                <p className="text-sm text-white/70">Rents all over the</p>
               </div>
               <div className="space-y-2">
                 <h3 className="text-3xl font-bold text-primary">20+</h3>
-                <p className="text-sm text-muted-foreground">Awards winning</p>
+                <p className="text-sm text-white/70">Awards Winning</p>
               </div>
             </div>
           </div>
@@ -47,24 +47,23 @@ const Hero = () => {
               />
               
               {/* Floating Card */}
-              <Card className="absolute bottom-8 left-8 p-6 bg-primary text-primary-foreground shadow-xl animate-float">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-lg bg-primary-foreground/20 flex items-center justify-center">
-                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+              <Card className="absolute bottom-8 left-8 right-8 p-6 bg-primary text-primary-foreground shadow-xl animate-float">
+                <div className="flex items-start gap-4 mb-3">
+                  <div className="flex-1">
+                    <p className="text-sm font-semibold mb-1">General Project</p>
+                    <div className="flex items-baseline gap-2">
+                      <p className="text-4xl font-bold">25</p>
+                      <p className="text-sm">Years Operated</p>
+                    </div>
+                  </div>
+                  <div className="w-10 h-10 rounded-full bg-primary-foreground/20 flex items-center justify-center flex-shrink-0">
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <div>
-                    <p className="text-sm opacity-90">Project</p>
-                    <p className="text-2xl font-bold">25</p>
-                  </div>
-                  <div className="border-l border-primary-foreground/20 pl-4 ml-4">
-                    <p className="text-sm opacity-90">Operated</p>
-                  </div>
                 </div>
-                <p className="text-xs mt-3 opacity-80">
-                  It is a great platform to buy, sell and even rent the property
-                  without any commision.
+                <p className="text-xs opacity-90 leading-relaxed">
+                  As a trusted general project that has been operating for 25 years, our commitment is always to prioritize our client satisfaction
                 </p>
               </Card>
             </div>
