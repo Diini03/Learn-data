@@ -120,7 +120,7 @@ Contributions welcome — corrections, new lessons, better exercises. Please:
 1. Open an issue describing the change
 2. Fork the repo and create a topic branch
 3. Match the existing content voice (professional, concise, real examples)
-4. Submit a PR with a short summary
+4. Submit a PR with a short summary and then wait for review.
 
 ---
 
