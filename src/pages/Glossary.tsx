@@ -1,0 +1,113 @@
+import { useMemo, useState } from "react";
+import { glossary } from "@/data/glossary";
+import { Badge } from "@/components/content/Badge";
+import { Search } from "lucide-react";
+import { slugify } from "@/lib/search";
+
+const categories = ["All", "General", "SQL", "Excel", "Python", "Power BI", "Statistics"] as const;
+
+const Glossary = () => {
+  const [q, setQ] = useState("");
+  const [cat, setCat] = useState<(typeof categories)[number]>("All");
+
+  const filtered = useMemo(() => {
+    const query = q.trim().toLowerCase();
+    return glossary
+      .filter((t) => cat === "All" || t.category === cat)
+      .filter(
+        (t) =>
+          !query ||
+          t.term.toLowerCase().includes(query) ||
+          t.definition.toLowerCase().includes(query)
+      )
+      .sort((a, b) => a.term.localeCompare(b.term));
+  }, [q, cat]);
+
+  const grouped = filtered.reduce<Record<string, typeof filtered>>((acc, t) => {
+    const letter = t.term[0].toUpperCase();
+    (acc[letter] ??= []).push(t);
+    return acc;
+  }, {});
+
+  return (
+    <div className="container py-16 md:py-24">
+      <header className="max-w-3xl mb-12">
+        <div className="text-xs font-medium uppercase tracking-widest text-muted-foreground mb-4">
+          Glossary
+        </div>
+        <h1 className="font-serif text-5xl md:text-6xl leading-[1.02] tracking-tight mb-6 text-balance">
+          The words analysts actually use.
+        </h1>
+        <p className="text-lg text-muted-foreground leading-relaxed text-pretty">
+          Short, plain-English definitions. If a term is missing, it probably isn't worth learning yet.
+        </p>
+      </header>
+
+      <div className="mb-8 grid gap-4 md:grid-cols-[1fr_auto]">
+        <div className="relative">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <input
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Search terms…"
+            className="w-full pl-9 pr-3 h-10 rounded-lg border border-border bg-background text-sm focus:outline-none focus:border-foreground/40"
+          />
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {categories.map((c) => (
+            <button
+              key={c}
+              onClick={() => setCat(c)}
+              className={`px-3 py-1.5 text-sm rounded-full border transition-colors ${
+                cat === c
+                  ? "bg-foreground text-background border-foreground"
+                  : "border-border text-muted-foreground hover:text-foreground hover:border-foreground/40"
+              }`}
+            >
+              {c}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {filtered.length === 0 && (
+        <p className="text-sm text-muted-foreground py-16 text-center">No terms match.</p>
+      )}
+
+      <div className="space-y-12">
+        {Object.entries(grouped).map(([letter, terms]) => (
+          <section key={letter}>
+            <div className="flex items-center gap-4 mb-4">
+              <h2 className="font-serif text-4xl">{letter}</h2>
+              <div className="flex-1 h-px bg-border/70" />
+            </div>
+            <dl className="grid gap-3">
+              {terms.map((t) => (
+                <div
+                  key={t.term}
+                  id={slugify(t.term)}
+                  className="p-5 rounded-lg border border-border bg-card"
+                >
+                  <div className="flex items-center gap-3 mb-2">
+                    <dt className="font-semibold text-lg">{t.term}</dt>
+                    <Badge variant="muted">{t.category}</Badge>
+                  </div>
+                  <dd className="text-[15px] leading-relaxed text-foreground/85">
+                    {t.definition}
+                    {t.example && (
+                      <span className="block mt-2 text-sm text-muted-foreground italic">
+                        Example — {t.example}
+                      </span>
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default Glossary;

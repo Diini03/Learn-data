@@ -1,0 +1,26 @@
+import type { Term } from "./types";
+
+export const glossary: Term[] = [
+  { term: "Dataset", category: "General", definition: "A structured collection of data, usually organized as rows and columns. Every project starts with one." },
+  { term: "Primary Key", category: "SQL", definition: "A column (or combination) that uniquely identifies each row in a table. There is only one per table.", example: "customer_id in a customers table." },
+  { term: "Foreign Key", category: "SQL", definition: "A column that references the primary key of another table. This is how relational databases link data.", example: "customer_id in an orders table points to the customers table." },
+  { term: "JOIN", category: "SQL", definition: "A SQL operation that combines rows from two tables based on a matching column.", example: "orders JOIN customers ON customers.id = orders.customer_id." },
+  { term: "Normalization", category: "SQL", definition: "The process of splitting data into related tables to avoid duplication. Analysts often work with denormalized views for speed." },
+  { term: "Measure", category: "Power BI", definition: "A DAX formula that computes a value on demand, respecting the current filter context." },
+  { term: "Dimension", category: "Power BI", definition: "A descriptive attribute used for slicing and grouping, like Region or Product Category." },
+  { term: "Correlation", category: "Statistics", definition: "A number between -1 and 1 that measures how two variables move together linearly. Does not imply causation." },
+  { term: "Regression", category: "Statistics", definition: "A method for modeling the relationship between one dependent variable and one or more independent variables." },
+  { term: "Outlier", category: "Statistics", definition: "A data point far from the rest. Investigate before deleting — sometimes outliers are the story." },
+  { term: "Dashboard", category: "General", definition: "A single view that surfaces the most important numbers for a specific audience. Good ones fit on one screen." },
+  { term: "KPI", category: "General", definition: "Key Performance Indicator. A number that tracks progress toward a specific goal, like monthly revenue or conversion rate." },
+  { term: "ETL", category: "General", definition: "Extract, Transform, Load. The process of moving data from source systems into an analysis-ready form." },
+  { term: "Pivot Table", category: "Excel", definition: "A tool that summarizes a table by dragging fields into rows, columns, and values." },
+  { term: "XLOOKUP", category: "Excel", definition: "A modern Excel function for looking up values across columns. Replaces VLOOKUP in most cases." },
+  { term: "DataFrame", category: "Python", definition: "A two-dimensional labeled data structure in Pandas. Think of it as a spreadsheet with a Python API." },
+  { term: "Window Function", category: "SQL", definition: "A SQL function that computes a value across a set of related rows without collapsing them, using the OVER clause." },
+  { term: "CTE", category: "SQL", definition: "Common Table Expression. A named subquery introduced with WITH that makes complex queries readable." },
+  { term: "Cardinality", category: "Power BI", definition: "The nature of the relationship between two tables (one-to-one, one-to-many, many-to-many)." },
+  { term: "Star Schema", category: "Power BI", definition: "A data model with one central fact table and multiple dimension tables. The default choice for analytical models." },
+  { term: "Skew", category: "Statistics", definition: "The asymmetry of a distribution. Right skew means a long tail on the right — think income." },
+  { term: "Median", category: "Statistics", definition: "The middle value when all data points are sorted. More robust to outliers than the mean." },
+];
