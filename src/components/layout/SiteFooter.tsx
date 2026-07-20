@@ -1,26 +1,34 @@
 import { Link } from "react-router-dom";
+import { LogoLockup } from "@/components/brand/Logo";
+import { Github } from "lucide-react";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border/60 mt-24">
-      <div className="container py-14">
-        <div className="grid gap-10 md:grid-cols-4">
-          <div className="md:col-span-1">
-            <Link to="/" className="flex items-center gap-2">
-              <div className="h-7 w-7 rounded-md bg-foreground grid place-items-center">
-                <span className="font-serif text-background text-lg leading-none translate-y-[1px]">X</span>
-              </div>
-              <span className="font-serif text-xl">XogBaro</span>
+    <footer className="border-t border-border/60 mt-24 bg-secondary/30">
+      <div className="mx-auto max-w-6xl px-6 py-14">
+        <div className="grid gap-10 md:grid-cols-5">
+          <div className="md:col-span-2">
+            <Link to="/" aria-label="LearnData home">
+              <LogoLockup />
             </Link>
-            <p className="mt-4 text-sm text-muted-foreground max-w-xs leading-relaxed">
-              An open, editorial learning platform for anyone becoming a data analyst.
+            <p className="mt-4 text-sm text-muted-foreground max-w-sm leading-relaxed">
+              A modern, open platform for learning data analysis — structured paths,
+              real projects, and reference material, all in one quiet place.
             </p>
+            <a
+              href="https://learn-data-ten.vercel.app"
+              target="_blank"
+              rel="noreferrer"
+              className="mt-5 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+            >
+              <Github className="h-4 w-4" /> Open source
+            </a>
           </div>
 
           <FooterCol
             title="Learn"
             links={[
-              { to: "/paths", label: "Learning Paths" },
+              { to: "/paths", label: "Paths" },
               { to: "/projects", label: "Projects" },
               { to: "/roadmap", label: "Roadmap" },
             ]}
@@ -30,7 +38,7 @@ export function SiteFooter() {
             links={[
               { to: "/glossary", label: "Glossary" },
               { to: "/resources", label: "Resources" },
-              { to: "/resources", label: "Cheat Sheets" },
+              { to: "/resources", label: "Cheat sheets" },
             ]}
           />
           <FooterCol
@@ -44,8 +52,8 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-12 pt-6 border-t border-border/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-muted-foreground">
-          <p>© {new Date().getFullYear()} XogBaro — Learn Data. Open source, free forever.</p>
-          <p className="font-mono">v1.0 · handcrafted</p>
+          <p>© {new Date().getFullYear()} LearnData — Open source, free forever.</p>
+          <p className="font-mono">v1.1 · handcrafted</p>
         </div>
       </div>
     </footer>
@@ -61,7 +69,7 @@ function FooterCol({
 }) {
   return (
     <div>
-      <h4 className="text-xs font-medium uppercase tracking-widest text-muted-foreground mb-4">
+      <h4 className="text-xs font-semibold uppercase tracking-widest text-foreground/70 mb-4">
         {title}
       </h4>
       <ul className="space-y-2.5">
@@ -69,7 +77,7 @@ function FooterCol({
           <li key={l.label}>
             <Link
               to={l.to}
-              className="text-sm text-foreground/80 hover:text-foreground transition-colors"
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
               {l.label}
             </Link>
