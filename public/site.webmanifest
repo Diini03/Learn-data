@@ -1,0 +1,12 @@
+{
+  "name": "LearnData",
+  "short_name": "LearnData",
+  "description": "Learn data analysis through practice — Excel, SQL, Python, Power BI, Statistics.",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "theme_color": "#0d7a5f",
+  "background_color": "#f5f3ee",
+  "display": "standalone",
+  "start_url": "/"
+}

@@ -4,14 +4,15 @@ import { useState } from "react";
 import { useTheme } from "@/hooks/use-theme";
 import { Button } from "@/components/ui/button";
 import { CommandPalette } from "@/components/search/CommandPalette";
+import { LogoLockup } from "@/components/brand/Logo";
 import { cn } from "@/lib/utils";
 
 const navItems = [
-  { to: "/paths", label: "Learning Paths" },
+  { to: "/paths", label: "Paths" },
   { to: "/projects", label: "Projects" },
+  { to: "/roadmap", label: "Roadmap" },
   { to: "/resources", label: "Resources" },
   { to: "/glossary", label: "Glossary" },
-  { to: "/roadmap", label: "Roadmap" },
   { to: "/about", label: "About" },
 ];
 
@@ -22,29 +23,33 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur-xl">
-        <div className="container flex h-16 items-center justify-between gap-6">
-          <Link to="/" className="flex items-center gap-2 group" aria-label="XogBaro home">
-            <div className="h-7 w-7 rounded-md bg-foreground grid place-items-center">
-              <span className="font-serif text-background text-lg leading-none translate-y-[1px]">X</span>
-            </div>
-            <span className="font-serif text-xl tracking-tight">XogBaro</span>
+      <header className="sticky top-0 z-40 border-b border-border/60 bg-background/70 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60">
+        <div className="mx-auto max-w-6xl px-6 flex h-16 items-center justify-between gap-6">
+          <Link to="/" aria-label="LearnData home" className="shrink-0">
+            <LogoLockup />
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-1" aria-label="Main">
+          <nav className="hidden lg:flex items-center gap-0.5" aria-label="Main">
             {navItems.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
                   cn(
-                    "px-3 py-1.5 text-sm rounded-md transition-colors",
-                    "text-muted-foreground hover:text-foreground hover:bg-secondary/70",
-                    isActive && "text-foreground bg-secondary/70"
+                    "relative px-3 py-1.5 text-sm rounded-md transition-colors",
+                    "text-muted-foreground hover:text-foreground",
+                    isActive && "text-foreground"
                   )
                 }
               >
-                {item.label}
+                {({ isActive }) => (
+                  <>
+                    {item.label}
+                    {isActive && (
+                      <span className="absolute inset-x-3 -bottom-[21px] h-px bg-primary" />
+                    )}
+                  </>
+                )}
               </NavLink>
             ))}
           </nav>
@@ -88,7 +93,7 @@ export function SiteHeader() {
 
         {mobileOpen && (
           <div className="lg:hidden border-t border-border/60 bg-background">
-            <nav className="container py-3 flex flex-col" aria-label="Mobile">
+            <nav className="mx-auto max-w-6xl px-6 py-3 flex flex-col" aria-label="Mobile">
               {navItems.map((item) => (
                 <NavLink
                   key={item.to}
