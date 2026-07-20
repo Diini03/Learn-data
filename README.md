@@ -19,8 +19,8 @@ LearnData is designed as a quiet, editorial place to learn — closer to a well-
 
 ## Features
 
-- **Structured paths** — Excel, SQL, Python, Power BI, Statistics, Git, Portfolio, Career
-- **Interactive lesson reader** with progress bar, key concepts, common mistakes, practice, and a mini-challenge
+- **Structured-paths** — Excel, SQL, Python, Power BI, Statistics, Git, Portfolio, Career
+- **Interactive lesson-reader** with progress bar, key concepts, common mistakes, practice, and a mini-challenge
 - **Project library** — briefs with dataset, workflow diagram, expected outcome, and step-by-step
 - **Glossary** — plain-English definitions filtered by category with sticky search
 - **Roadmap** — full sequence from first spreadsheet to first analyst role
