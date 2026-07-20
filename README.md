@@ -1,4 +1,4 @@
-# LearnData
+# Learn-Data
 
 A modern, open-source platform for learning data analysis — Excel, SQL, Python, Power BI, and Statistics — through structured paths, real projects, and reference material.
 
