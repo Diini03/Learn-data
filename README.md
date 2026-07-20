@@ -8,7 +8,7 @@ A modern, open-source platform for learning data analysis — Excel, SQL, Python
 
 ## Overview
 
-LearnData is designed as a quiet, editorial place to learn — closer to a well-written textbook than a course marketplace. Every lesson is a short reading paired with a concrete task, and every path ends with a portfolio-worthy project.
+LearnData is designed as a quiet, editorial place to learn — closer to a well-written textbook than a course marketplace. Every lesson is a short reading paired with a concrete task, and every path ends with a portfolio-worthy projects.
 
 - No sign-up, no paywall, no tracking
 - 8 curated learning paths from beginner to career-ready
