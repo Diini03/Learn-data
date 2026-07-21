@@ -3,9 +3,10 @@ import { getProject } from "@/data/projects";
 import { getPath } from "@/data/paths";
 import NotFound from "./NotFound";
 import { Badge } from "@/components/content/Badge";
-import { ChevronRight, Database, Target, ListChecks, Route as RouteIcon, Wrench, Eye, Clock } from "lucide-react";
+import { ChevronRight, Database, Target, ListChecks, Route as RouteIcon, Wrench, Eye, Clock, CheckSquare } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { BackgroundMesh } from "@/components/brand/BackgroundMesh";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 
 const ProjectDetail = () => {
   const { slug } = useParams();
@@ -19,11 +20,7 @@ const ProjectDetail = () => {
       <section className="relative overflow-hidden border-b border-border/60">
         <BackgroundMesh variant="soft" />
         <Container className="relative py-16 md:py-20">
-          <nav className="text-sm text-muted-foreground mb-6 flex items-center gap-1.5">
-            <Link to="/projects" className="hover:text-foreground">Projects</Link>
-            <ChevronRight className="h-3.5 w-3.5" />
-            <span className="text-foreground">{project.title}</span>
-          </nav>
+          <Breadcrumbs items={[{ label: "Projects", to: "/projects" }, { label: project.title }]} />
           <div className="flex items-center gap-2 mb-5 flex-wrap">
             <Badge variant="level">{project.difficulty}</Badge>
             <span className="text-xs text-muted-foreground inline-flex items-center gap-1 font-mono">

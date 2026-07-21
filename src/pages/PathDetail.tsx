@@ -3,10 +3,11 @@ import { getPath } from "@/data/paths";
 import { getProject } from "@/data/projects";
 import NotFound from "./NotFound";
 import { Badge } from "@/components/content/Badge";
-import { ArrowRight, BookOpen, Clock, ChevronRight, Target, Library, FolderKanban, CheckCircle2, Circle, PlayCircle } from "lucide-react";
+import { ArrowRight, BookOpen, Clock, Target, Library, FolderKanban, CheckCircle2, Circle, PlayCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/layout/Container";
 import { BackgroundMesh } from "@/components/brand/BackgroundMesh";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 
 const PathDetail = () => {
   const { slug } = useParams();
@@ -22,11 +23,7 @@ const PathDetail = () => {
       <section className="relative overflow-hidden border-b border-border/60">
         <BackgroundMesh variant="soft" />
         <Container size="wide" className="relative py-16 md:py-20">
-          <nav className="text-sm text-muted-foreground mb-6 flex items-center gap-1.5">
-            <Link to="/paths" className="hover:text-foreground">Learning paths</Link>
-            <ChevronRight className="h-3.5 w-3.5" />
-            <span className="text-foreground">{path.title}</span>
-          </nav>
+          <Breadcrumbs items={[{ label: "Learning paths", to: "/paths" }, { label: path.title }]} />
           <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr] items-start">
             <div>
               <div className="flex items-center gap-2 mb-5">
