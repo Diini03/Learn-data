@@ -1,131 +1,118 @@
-# Learn-Data
+# LearnData
 
-A modern, open-source platform for learning data analysis — Excel, SQL, Python, Power BI, and Statistics — through structured paths, real projects, and reference material.
+> A modern, open, editorial platform for learning **data analysis** — Excel, SQL, Python, Power BI, Statistics, and the workflow around them.
 
-**Live demo:** https://learn-data-ten.vercel.app
+LearnData is written like a good textbook, not a video course. Structured learning paths, hands-on lessons, small exercises, and portfolio-ready project briefs — all in one calm, quiet place.
+
+**Live demo → [learn-data-ten.vercel.app](https://learn-data-ten.vercel.app)**
 
 ---
 
-## Overview
+## Highlights
 
-LearnData is designed as a quiet, editorial place to learn — closer to a well-written textbook than a course marketplace. Every lesson is a short reading paired with a concrete task, and every path ends with a portfolio worthy projects.
+- 📚 **8 learning paths** — Excel · SQL · Python · Power BI · Statistics · Git · Portfolio · Career
+- 🧭 **Interactive roadmap** — one clear sequence from first cell to first job
+- 🧪 **Real projects** — dataset recommendation, workflow diagram, deliverable checklist
+- 🔎 **Instant search** — `⌘K` / `Ctrl+K` across lessons, projects, glossary and resources
+- 📖 **Sticky table of contents** and scroll-based reading progress on every lesson
+- 🌗 **Light & dark** with a warm, editorial paper aesthetic
+- ⚡ **Zero backend** — pure static Vite build, works offline
 
-- No sign-up, no paywall, no tracking
-- 8 curated learning paths from beginner to career-ready
-- Interactive roadmaps, syntax-highlighted code blocks, and educational data visualizations
-- Fully responsive, light + dark mode, keyboard-accessible
+---
+
+## Tech stack
+
+| Layer      | Tools                                         |
+|------------|-----------------------------------------------|
+| Framework  | React 18 · Vite 5 · TypeScript 5              |
+| Styling    | Tailwind CSS v3 · shadcn/ui · Radix primitives|
+| Routing    | React Router 6                                |
+| Charts     | Recharts                                      |
+| Icons      | lucide-react                                  |
+| Fonts      | Instrument Serif · Inter · JetBrains Mono     |
+
+---
+
+## Folder structure
+
+```
+src/
+├── components/
+│   ├── brand/          Logo, animated BackgroundMesh
+│   ├── content/        LessonRenderer, CodeBlock, Callout, Charts, PathCard
+│   ├── layout/         SiteLayout, SiteHeader, SiteFooter, Container, Breadcrumbs, Reveal
+│   ├── search/         CommandPalette (⌘K)
+│   └── ui/             shadcn primitives
+├── data/               Content: paths, projects, glossary, resources
+├── hooks/              useTheme, useScrollReveal, useToast
+├── lib/                Search, utils
+├── pages/              Home, PathsIndex, PathDetail, LessonPage, ProjectsIndex,
+│                       ProjectDetail, Resources, Glossary, Roadmap, About, NotFound
+└── index.css           Design tokens: colors, shadows, gradients, prose
+```
 
 ---
 
 ## Features
 
-- **Structured-paths** — Excel, SQL, Python, Power BI, Statistics, Git, Portfolio, Career
-- **Interactive lesson-reader** with progress bar, key concepts, common mistakes, practice, and a mini-challenge
-- **Project library** — briefs with dataset, workflow diagram, expected outcome, and step-by-step
-- **Glossary** — plain-English definitions filtered by category with sticky search
-- **Roadmap** — full sequence from first spreadsheet to first analyst role
-- **Command palette** (`⌘K`) for instant navigation
-- **Editorial design system** — Instrument Serif + Inter, emerald accents, subtle depth
-- **Educational charts** built with Recharts (bar, line, area, donut)
+**Reading experience**
+- Editorial typography with Instrument Serif headings and Inter body
+- Prose optimized for ~68ch line length and 1.75 line-height
+- Callouts (info · tip · warning · example) and syntax-styled code blocks with copy
+- Sticky per-lesson TOC that highlights the active section
+
+**Navigation**
+- Sticky header with scroll-triggered shadow
+- Breadcrumbs on every interior page
+- ⌘K command palette with categorized results and keyboard hints
+
+**Motion**
+- Ambient animated gradient orbs and subtle noise
+- `IntersectionObserver`-powered scroll reveals (respects `prefers-reduced-motion`)
+- Smooth card lifts and hover micro-interactions
+
+**Data visuals**
+- Recharts wrappers: bar / line / area / donut with a shared frame + caption
 
 ---
 
-## Tech Stack
-
-- **Framework:** React 18 + Vite 5 + TypeScript
-- **Styling:** Tailwind CSS v3, semantic HSL tokens, shadcn/ui primitives
-- **Charts:** Recharts
-- **Routing:** React Router v6
-- **Search:** In-memory lightweight index
-- **Icons:** Lucide
-
----
-
-## Screenshots
-
-> Screenshots go in `docs/screenshots/`.
-
-- `docs/screenshots/home.png` — Home page
-- `docs/screenshots/path-detail.png` — Interactive path roadmap
-- `docs/screenshots/lesson.png` — Lesson reader
-- `docs/screenshots/roadmap.png` — Full learning roadmap
-
----
-
-## Installation
-
-Requires Node.js 18+.
+## Getting started
 
 ```bash
-# 1. Clone
-git clone <your-fork-url> learn-data
-cd learn-data
-
-# 2. Install
+# install
 npm install
 
-# 3. Run dev server
+# run dev server (port 8080)
 npm run dev
 
-# 4. Build for production
+# type-check + build
 npm run build
-```
-
-The dev server runs on `http://localhost:8080`.
-
----
-
-## Project Structure
-
-```text
-src/
-  assets/               Static images
-  components/
-    brand/              Logo, BackgroundMesh
-    content/            CodeBlock, Callout, Charts, LessonRenderer, PathCard
-    layout/             SiteHeader, SiteFooter, SiteLayout, Container
-    search/             CommandPalette
-    ui/                 shadcn primitives
-  data/                 paths / projects / glossary / resources content
-  hooks/                use-theme, use-mobile, use-toast
-  lib/                  utils, search
-  pages/                Home, PathsIndex, PathDetail, LessonPage,
-                        ProjectsIndex, ProjectDetail, Roadmap,
-                        Resources, Glossary, About, NotFound
-  index.css             Design tokens + utilities
 ```
 
 ---
 
 ## Roadmap
 
-**Shipped (v1.1)**
-
-- Full editorial redesign with LearnData brand
-- Educational data visualizations on the home page
-- Interactive path roadmap with progress states
-- Enhanced project detail (workflow diagram + fact grid)
-
-**Next**
-
-- Optional accounts and cross-device progress sync
-- Bookmarks and inline notes
-- Community layer (opt-in) for sharing project write-ups
-- Content pipeline for adding lessons via MDX
+- [ ] Local progress tracking (per-lesson checkmarks)
+- [ ] Optional accounts and cross-device sync
+- [ ] Community-contributed exercises with review
+- [ ] MDX authoring workflow for lessons
+- [ ] Full-text search over lesson body content
+- [ ] i18n scaffolding
 
 ---
 
 ## Contributing
 
-Contributions welcome — corrections, new lessons, better exercises. Please:
+Content and code contributions welcome. For a lesson fix, edit the object in `src/data/paths.ts`. For a new project brief, add an entry to `src/data/projects.ts`. Keep the voice: **an experienced instructor writing plainly**.
 
-1. Open an issue describing the change
-2. Fork the repo and create a topic branch
-3. Match the existing content voice (professional, concise, real examples)
-4. Submit a PR with a short summary and then wait for review.
+1. Fork the repo
+2. Create a branch: `feat/short-description`
+3. Run `npm run build` before pushing
+4. Open a PR describing the change and why it improves the learning experience
 
 ---
 
 ## License
 
-MIT — free for personal and commercial use. See [LICENSE](./LICENSE).
+MIT — do what you want, but tell someone useful about it.
