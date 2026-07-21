@@ -1,6 +1,7 @@
 import type { LessonBlock } from "@/data/types";
 import { CodeBlock } from "./CodeBlock";
 import { Callout } from "./Callout";
+import { slugify } from "@/lib/search";
 
 export function LessonRenderer({ blocks }: { blocks: LessonBlock[] }) {
   return (
@@ -8,7 +9,7 @@ export function LessonRenderer({ blocks }: { blocks: LessonBlock[] }) {
       {blocks.map((b, i) => {
         switch (b.type) {
           case "h2":
-            return <h2 key={i}>{b.text}</h2>;
+            return <h2 key={i} id={slugify(b.text)} className="scroll-mt-28">{b.text}</h2>;
           case "h3":
             return <h3 key={i}>{b.text}</h3>;
           case "p":

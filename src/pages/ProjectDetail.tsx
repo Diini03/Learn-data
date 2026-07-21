@@ -3,9 +3,10 @@ import { getProject } from "@/data/projects";
 import { getPath } from "@/data/paths";
 import NotFound from "./NotFound";
 import { Badge } from "@/components/content/Badge";
-import { ChevronRight, Database, Target, ListChecks, Route as RouteIcon, Wrench, Eye, Clock } from "lucide-react";
+import { ChevronRight, Database, Target, ListChecks, Route as RouteIcon, Wrench, Eye, Clock, CheckSquare } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { BackgroundMesh } from "@/components/brand/BackgroundMesh";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 
 const ProjectDetail = () => {
   const { slug } = useParams();
@@ -19,11 +20,7 @@ const ProjectDetail = () => {
       <section className="relative overflow-hidden border-b border-border/60">
         <BackgroundMesh variant="soft" />
         <Container className="relative py-16 md:py-20">
-          <nav className="text-sm text-muted-foreground mb-6 flex items-center gap-1.5">
-            <Link to="/projects" className="hover:text-foreground">Projects</Link>
-            <ChevronRight className="h-3.5 w-3.5" />
-            <span className="text-foreground">{project.title}</span>
-          </nav>
+          <Breadcrumbs items={[{ label: "Projects", to: "/projects" }, { label: project.title }]} />
           <div className="flex items-center gap-2 mb-5 flex-wrap">
             <Badge variant="level">{project.difficulty}</Badge>
             <span className="text-xs text-muted-foreground inline-flex items-center gap-1 font-mono">
@@ -83,6 +80,31 @@ const ProjectDetail = () => {
               </li>
             ))}
           </ol>
+        </div>
+
+        {/* Deliverable checklist */}
+        <div className="mb-16">
+          <div className="text-xs font-semibold uppercase tracking-widest text-primary mb-3 flex items-center gap-2">
+            <CheckSquare className="h-3.5 w-3.5" /> Project checklist
+          </div>
+          <h2 className="font-serif text-3xl md:text-4xl mb-6 tracking-tight">Deliverables to tick off</h2>
+          <ul className="grid gap-2.5 sm:grid-cols-2">
+            {[
+              "Dataset loaded and documented",
+              "Cleaning notes captured",
+              "Core analysis complete",
+              "At least one clean chart",
+              "Written summary of findings",
+              "Repository / file published",
+            ].map((d) => (
+              <li key={d} className="flex items-center gap-3 rounded-lg border border-border/70 bg-card px-4 py-3 shadow-soft">
+                <span className="h-4 w-4 rounded border-2 border-primary/60 grid place-items-center shrink-0">
+                  <span className="h-1.5 w-1.5 rounded-sm bg-primary/60" />
+                </span>
+                <span className="text-sm text-foreground/85">{d}</span>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* Skills list */}
