@@ -1,6 +1,6 @@
 import { Link, NavLink } from "react-router-dom";
 import { Moon, Sun, Search, Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTheme } from "@/hooks/use-theme";
 import { Button } from "@/components/ui/button";
 import { CommandPalette } from "@/components/search/CommandPalette";
@@ -20,10 +20,25 @@ export function SiteHeader() {
   const { theme, toggle } = useTheme();
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-border/60 bg-background/70 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60">
+      <header
+        className={cn(
+          "sticky top-0 z-40 border-b transition-all duration-300",
+          scrolled
+            ? "border-border/60 bg-background/85 backdrop-blur-xl shadow-soft"
+            : "border-transparent bg-background/60 backdrop-blur-md"
+        )}
+      >
         <div className="mx-auto max-w-6xl px-6 flex h-16 items-center justify-between gap-6">
           <Link to="/" aria-label="LearnData home" className="shrink-0">
             <LogoLockup />
