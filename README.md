@@ -10,13 +10,13 @@ LearnData is written like a good textbook, not a video course. Structured learni
 
 ## Highlights
 
-- 📚 **8 learning paths** — Excel · SQL · Python · Power BI · Statistics · Git · Portfolio · Career
-- 🧭 **Interactive roadmap** — one clear sequence from first cell to first job
-- 🧪 **Real projects** — dataset recommendation, workflow diagram, deliverable checklist
-- 🔎 **Instant search** — `⌘K` / `Ctrl+K` across lessons, projects, glossary and resources
-- 📖 **Sticky table of contents** and scroll-based reading progress on every lesson
-- 🌗 **Light & dark** with a warm, editorial paper aesthetic
-- ⚡ **Zero backend** — pure static Vite build, works offline
+-  **8 learning paths** — Excel · SQL · Python · Power BI · Statistics · Git · Portfolio · Career
+-  **Interactive roadmap** — one clear sequence from first cell to first job
+-  **Real projects** — dataset recommendation, workflow diagram, deliverable checklist
+-  **Instant search** — `⌘K` / `Ctrl+K` across lessons, projects, glossary and resources
+-  **Sticky table of contents** and scroll-based reading progress on every lesson
+-  **Light & dark** with a warm, editorial paper aesthetic
+-  **Zero backend** — pure static Vite build, works offline
 
 ---
 
