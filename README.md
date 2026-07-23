@@ -1,118 +1,78 @@
 # LearnData
 
-> A modern, open, editorial platform for learning **data analysis** — Excel, SQL, Python, Power BI, Statistics, and the workflow around them.
+> Xarunta ugu weyn ee cilmiga xogta ee Soomaaliyeed — SQL, Python, Excel, Power BI, Statistics iyo Machine Learning.
 
-LearnData is written like a good textbook, not a video course. Structured learning paths, hands-on lessons, small exercises, and portfolio-ready project briefs — all in one calm, quiet place.
+**Demo → [learndata.diinikahiye.online](https://learndata.diinikahiye.online)**
 
-**Live demo → [learn-data-ten.vercel.app](https://learn-data-ten.vercel.app)**
+LearnData waa xarun aqooneed loogu talagalay ardayda Soomaaliyeed ee doonaya inay bartaan cilmiga xogta. Halkii aad ku baran lahayd fasal video ah oo dhaadheer, LearnData wuxuu kuu bixiyaa qoraallo gaagaaban, cheat sheets, mashaariic, iyo su'aalo interview — dhammaan si Soomaali ah oo la fahmi karo.
 
----
+## Muhiimadaha
 
-## Highlights
+- **Qoraallo gaagaaban** — 3–7 daqiiqo mowduuc walba
+- **Cheat sheets** — reference cards hal bog ah (SQL, Pandas, Excel, DAX, Git, iyo kuwo kale)
+- **Mowduucyada waaweyn** — SQL · Python · Excel · Power BI · Statistics · Machine Learning
+- **Mashaariic dhab ah** — dataset, workflow iyo natiijo la filayo
+- **Su'aalaha interview-ka** — kala heer ah, jawaab kooban
+- **Erey-bixin dhamaystiran** — ereyada farsamada oo Soomaali ah loo sharaxay
+- **Raadin degdeg ah** — `⌘K` / `Ctrl+K` ku raadi wax kasta
+- **Light iyo Dark mode**
+- **Aan lahayn backend** — pure static Vite build
 
--  **8 learning paths** — Excel · SQL · Python · Power BI · Statistics · Git · Portfolio · Career
--  **Interactive roadmap** — one clear sequence from first cell to first job
--  **Real projects** — dataset recommendation, workflow diagram, deliverable checklist
--  **Instant search** — `⌘K` / `Ctrl+K` across lessons, projects, glossary and resources
--  **Sticky table of contents** and scroll-based reading progress on every lesson
--  **Light & dark** with a warm, editorial paper aesthetic
--  **Zero backend** — pure static Vite build, works offline
-
----
-
-## Tech stack
+## Tech Stack
 
 | Layer      | Tools                                         |
 |------------|-----------------------------------------------|
 | Framework  | React 18 · Vite 5 · TypeScript 5              |
-| Styling    | Tailwind CSS v3 · shadcn/ui · Radix primitives|
+| Styling    | Tailwind CSS v3 · shadcn/ui · Radix           |
 | Routing    | React Router 6                                |
+| Head       | react-helmet-async                            |
 | Charts     | Recharts                                      |
 | Icons      | lucide-react                                  |
 | Fonts      | Instrument Serif · Inter · JetBrains Mono     |
 
----
-
-## Folder structure
+## Qaab-dhismeedka Faylasha
 
 ```
 src/
 ├── components/
-│   ├── brand/          Logo, animated BackgroundMesh
-│   ├── content/        LessonRenderer, CodeBlock, Callout, Charts, PathCard
-│   ├── layout/         SiteLayout, SiteHeader, SiteFooter, Container, Breadcrumbs, Reveal
+│   ├── brand/          Logo, BackgroundMesh
+│   ├── content/        LessonRenderer, CodeBlock, Callout, Charts
+│   ├── layout/         SiteLayout, SiteHeader, SiteFooter
 │   ├── search/         CommandPalette (⌘K)
 │   └── ui/             shadcn primitives
-├── data/               Content: paths, projects, glossary, resources
-├── hooks/              useTheme, useScrollReveal, useToast
-├── lib/                Search, utils
-├── pages/              Home, PathsIndex, PathDetail, LessonPage, ProjectsIndex,
-│                       ProjectDetail, Resources, Glossary, Roadmap, About, NotFound
-└── index.css           Design tokens: colors, shadows, gradients, prose
+├── data/               notes, cheatsheets, interview, glossary, projects
+├── hooks/              useTheme, useScrollReveal
+├── lib/                search, utils
+├── pages/              Home, NotesIndex, NoteDetail, CheatsheetsIndex,
+│                       CheatsheetDetail, TopicHub, InterviewIndex,
+│                       Projects, Glossary, Roadmap, About
+└── index.css           Design tokens
 ```
 
----
-
-## Features
-
-**Reading experience**
-- Editorial typography with Instrument Serif headings and Inter body
-- Prose optimized for ~68ch line length and 1.75 line-height
-- Callouts (info · tip · warning · example) and syntax-styled code blocks with copy
-- Sticky per-lesson TOC that highlights the active section
-
-**Navigation**
-- Sticky header with scroll-triggered shadow
-- Breadcrumbs on every interior page
-- ⌘K command palette with categorized results and keyboard hints
-
-**Motion**
-- Ambient animated gradient orbs and subtle noise
-- `IntersectionObserver`-powered scroll reveals (respects `prefers-reduced-motion`)
-- Smooth card lifts and hover micro-interactions
-
-**Data visuals**
-- Recharts wrappers: bar / line / area / donut with a shared frame + caption
-
----
-
-## Getting started
+## Installation
 
 ```bash
-# install
 npm install
-
-# run dev server (port 8080)
-npm run dev
-
-# type-check + build
+npm run dev     # port 8080
 npm run build
 ```
 
----
-
 ## Roadmap
 
-- [ ] Local progress tracking (per-lesson checkmarks)
-- [ ] Optional accounts and cross-device sync
-- [ ] Community-contributed exercises with review
-- [ ] MDX authoring workflow for lessons
-- [ ] Full-text search over lesson body content
-- [ ] i18n scaffolding
-
----
+- [ ] MDX authoring workflow ee qoraallada
+- [ ] Ku darista mowduucyo cusub: NLP, Deep Learning, Time Series
+- [ ] Progress-ka gaarka ah (local storage)
+- [ ] Community contributions
+- [ ] i18n scaffolding — English mirror
 
 ## Contributing
 
-Content and code contributions welcome. For a lesson fix, edit the object in `src/data/paths.ts`. For a new project brief, add an entry to `src/data/projects.ts`. Keep the voice: **an experienced instructor writing plainly**.
-
-1. Fork the repo
-2. Create a branch: `feat/short-description`
-3. Run `npm run build` before pushing
-4. Open a PR describing the change and why it improves the learning experience
-
----
+Waan soo dhaweynayaa qoraallo iyo koodh cusub. Qor qoraal cusub oo ku dar `src/data/notes.ts`, ama saxid qorista jirta. Ilaaliso codka: qof khibrad leh oo Soomaali ah oo qof kale wax baraya.
 
 ## License
 
-MIT — do what you want, but tell someone useful about it.
+MIT
+
+## Domain
+
+Prod: **learndata.diinikahiye.online**

@@ -1,268 +1,235 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, BookOpen, Sparkles, GraduationCap, LineChart as LineIcon, Route as RouteIcon, Database, Code2, BarChart3 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { paths } from "@/data/paths";
-import { projects } from "@/data/projects";
-import { PathCard } from "@/components/content/PathCard";
-import { Badge } from "@/components/content/Badge";
+import { useState } from "react";
+import {
+  ArrowRight,
+  Search,
+  Database,
+  Code2,
+  Table2,
+  BarChart3,
+  Brain,
+  Sigma,
+  FileText,
+  BookOpen,
+  MessageSquare,
+  Library,
+  Sparkles,
+} from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { BackgroundMesh } from "@/components/brand/BackgroundMesh";
-import { BarChartCard, LineChartCard, DonutChartCard } from "@/components/content/Charts";
-import { LogoMark } from "@/components/brand/Logo";
+import { notes } from "@/data/notes";
+import { cheatsheets } from "@/data/cheatsheets";
+import { interviewTracks } from "@/data/interview";
+import { projects } from "@/data/projects";
+import { glossary } from "@/data/glossary";
+import { Badge } from "@/components/content/Badge";
 
+const categories = [
+  { slug: "sql", label: "SQL", icon: Database, note: "Query, JOIN, window functions" },
+  { slug: "python", label: "Python", icon: Code2, note: "Pandas, NumPy, EDA" },
+  { slug: "excel", label: "Excel", icon: Table2, note: "Pivot, XLOOKUP, Power Query" },
+  { slug: "powerbi", label: "Power BI", icon: BarChart3, note: "DAX, dashboards" },
+  { slug: "statistics", label: "Statistics", icon: Sigma, note: "Distributions, testing" },
+  { slug: "ml", label: "Machine Learning", icon: Brain, note: "Regression, classification" },
+];
+
+const popularNotes = notes.slice(0, 6);
+const popularCheats = cheatsheets.slice(0, 4);
 const featuredProjects = projects.slice(0, 3);
-const allLessons = paths.flatMap((p) => p.lessons.map((l) => ({ ...l, path: p })));
-const latestLessons = allLessons.slice(0, 4);
-
-const growthData = [
-  { year: "2019", jobs: 42 }, { year: "2020", jobs: 55 }, { year: "2021", jobs: 74 },
-  { year: "2022", jobs: 92 }, { year: "2023", jobs: 118 }, { year: "2024", jobs: 141 }, { year: "2025", jobs: 168 },
-];
-const skillBars = [
-  { skill: "Excel", demand: 82 }, { skill: "SQL", demand: 96 }, { skill: "Python", demand: 88 },
-  { skill: "Power BI", demand: 71 }, { skill: "Stats", demand: 64 },
-];
-const timeSplit = [
-  { name: "Cleaning", value: 45 }, { name: "Analysis", value: 30 },
-  { name: "Reporting", value: 15 }, { name: "Meetings", value: 10 },
-];
-
-const tools = [
-  { name: "Excel", note: "Spreadsheets" },
-  { name: "SQL", note: "Databases" },
-  { name: "Python", note: "Pandas · Numpy" },
-  { name: "Power BI", note: "Dashboards" },
-  { name: "Git", note: "Version control" },
-  { name: "Tableau", note: "Visualization" },
-];
+const topInterview = interviewTracks.slice(0, 3);
+const glossaryTeaser = glossary.slice(0, 8);
 
 const Home = () => {
+  const [q, setQ] = useState("");
+
   return (
     <div>
-      {/* HERO */}
+      {/* HERO — knowledge search */}
       <section className="relative overflow-hidden">
         <BackgroundMesh />
-        <Container size="wide" className="relative pt-20 lg:pt-28 pb-24">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 mb-8 rounded-full border border-border/70 bg-background/70 backdrop-blur px-3 py-1 text-xs text-muted-foreground">
+        <Container size="wide" className="relative pt-16 md:pt-24 pb-16">
+          <div className="max-w-3xl mx-auto text-center">
+            <div className="inline-flex items-center gap-2 mb-6 rounded-full border border-border/70 bg-background/70 backdrop-blur px-3 py-1 text-xs text-muted-foreground">
               <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-              LearnData · Open source · Free forever
+              LearnData · Xarunta cilmiga xogta ee Soomaaliyeed
             </div>
-            <h1 className="font-serif text-5xl md:text-7xl lg:text-[84px] leading-[0.98] tracking-tight text-balance mb-8">
-              A modern way to
-              <br />
-              learn <em className="not-italic gradient-text">data analysis</em>.
+            <h1 className="font-serif text-5xl md:text-7xl leading-[1.02] tracking-tight text-balance mb-6">
+              Baro <em className="not-italic gradient-text">cilmiga xogta</em>
+              <br /> shan daqiiqo kaliya.
             </h1>
-            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed text-pretty mb-10">
-              Structured paths, real projects, and a reference library — all in one calm,
-              editorial place. Written like a good textbook, not a course sales page.
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed text-pretty mb-8">
+              Qoraallo gaagaaban, cheat sheets iyo su'aalo interview — SQL, Python, Excel,
+              Power BI, Statistics, iyo Machine Learning. Dhammaan si Soomaali ah, ilaa iyo
+              erey-bixin dhamaystiran.
             </p>
-            <div className="flex flex-wrap items-center gap-3">
-              <Button asChild size="lg" className="shadow-glow">
-                <Link to="/paths">
-                  Start learning
-                  <ArrowRight className="h-4 w-4" />
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+              }}
+              className="relative max-w-xl mx-auto"
+              role="search"
+            >
+              <label htmlFor="hero-search" className="sr-only">Raadi cilmi</label>
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+              <input
+                id="hero-search"
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                placeholder="Raadi cilmi… tusaale: SQL JOIN, Pandas, DAX"
+                className="w-full h-14 pl-12 pr-28 rounded-2xl border border-border/70 bg-card/80 backdrop-blur text-[15px] shadow-soft focus:outline-none focus:border-primary/50 focus:ring-4 focus:ring-primary/10"
+              />
+              <kbd className="absolute right-4 top-1/2 -translate-y-1/2 hidden sm:inline-flex h-6 items-center rounded border border-border bg-background px-2 font-mono text-[10px] text-muted-foreground">
+                ⌘K
+              </kbd>
+            </form>
+
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs">
+              {["SQL JOIN", "Pandas", "Pivot Table", "DAX", "Regression", "Overfitting"].map((tag) => (
+                <Link
+                  key={tag}
+                  to={`/notes`}
+                  className="px-3 py-1.5 rounded-full border border-border/60 bg-background/60 text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors"
+                >
+                  {tag}
                 </Link>
-              </Button>
-              <Button asChild size="lg" variant="outline">
-                <Link to="/roadmap">See the roadmap</Link>
-              </Button>
-            </div>
-
-            <dl className="mt-16 grid grid-cols-2 sm:grid-cols-4 gap-8 max-w-2xl">
-              {[
-                { k: "8", v: "Learning paths" },
-                { k: `${allLessons.length}+`, v: "Lessons" },
-                { k: `${projects.length}`, v: "Projects" },
-                { k: "$0", v: "Forever" },
-              ].map((s) => (
-                <div key={s.v}>
-                  <dt className="font-serif text-4xl md:text-5xl gradient-text">{s.k}</dt>
-                  <dd className="text-xs uppercase tracking-widest text-muted-foreground mt-1">{s.v}</dd>
-                </div>
               ))}
-            </dl>
-          </div>
-
-          {/* Floating brand emblem */}
-          <div className="absolute right-8 top-24 hidden xl:block">
-            <div className="relative h-56 w-56">
-              <div className="absolute inset-0 rounded-3xl bg-primary/20 blur-3xl animate-blob" />
-              <div className="relative h-full w-full rounded-3xl border border-border/60 bg-card/70 backdrop-blur-xl p-8 shadow-lift">
-                <div className="h-full w-full text-primary">
-                  <LogoMark />
-                </div>
-              </div>
             </div>
           </div>
         </Container>
       </section>
 
-      {/* WHY IT MATTERS — VISUAL */}
-      <section className="border-y border-border/60 bg-secondary/40">
-        <Container className="py-20">
-          <SectionHead
-            eyebrow="Why data analysis"
-            title="A field that isn't slowing down."
-            intro="Learning data analysis pays back in every industry — finance, healthcare, retail, product. The charts below use recent hiring and workflow data to show why."
-          />
-          <div className="grid gap-6 lg:grid-cols-2">
-            <LineChartCard
-              title="Data analyst jobs posted (indexed)"
-              caption="Base = 2019. Rolling 12-month index of open postings."
-              data={growthData}
-              xKey="year"
-              yKeys={["jobs"]}
-            />
-            <BarChartCard
-              title="Employer demand by skill (%)"
-              caption="Share of postings mentioning the skill."
-              data={skillBars}
-              xKey="skill"
-              yKey="demand"
-            />
-          </div>
-        </Container>
-      </section>
-
-      {/* LEARNING PATHS */}
-      <section>
-        <Container className="py-24">
-          <SectionHead
-            eyebrow="Learning paths"
-            title="A curriculum, not a playlist."
-            intro="Each path takes you from first click to a finished project. Read them like chapters — in order, or the ones you need."
-            cta={{ label: "All paths", to: "/paths" }}
-          />
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {paths.slice(0, 6).map((p) => (
-              <PathCard key={p.slug} path={p} />
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* WHY */}
+      {/* TODAY'S TOPIC */}
       <section className="border-y border-border/60 bg-secondary/30">
-        <Container className="py-24">
-          <SectionHead
-            eyebrow="How we teach"
-            title="Three principles behind every lesson."
-          />
-          <div className="grid gap-6 md:grid-cols-3">
-            {[
-              { icon: BookOpen, title: "Grounded in practice", body: "Every lesson ends with a small task. No passive reading — you write formulas, queries, and code as you go." },
-              { icon: Sparkles, title: "Written by an instructor", body: "Content reads the way a good teacher would explain it in person, with real business examples and honest tradeoffs." },
-              { icon: GraduationCap, title: "Portfolio-first", body: "You finish with three or four projects worth linking on a résumé. That beats a wall of certificates." },
-            ].map((f) => (
-              <div key={f.title} className="p-6 rounded-xl card-elevated">
-                <div className="h-10 w-10 rounded-lg bg-primary/10 text-primary grid place-items-center mb-4">
-                  <f.icon className="h-5 w-5" />
+        <Container size="wide" className="py-14">
+          <div className="grid gap-6 lg:grid-cols-[auto_1fr] items-center">
+            <div className="text-xs font-semibold uppercase tracking-widest text-primary flex items-center gap-2">
+              <Sparkles className="h-4 w-4" /> Maanta la baranayo
+            </div>
+            <Link
+              to={`/notes/${notes[0].slug}`}
+              className="group grid gap-6 md:grid-cols-[1fr_auto] items-center p-6 rounded-2xl bg-card border border-border/70 hover:border-primary/40 hover:shadow-lift transition-all"
+            >
+              <div>
+                <div className="flex items-center gap-2 mb-2">
+                  <Badge variant="outline">{notes[0].category}</Badge>
+                  <span className="text-xs text-muted-foreground font-mono">{notes[0].minutes} daq akhris</span>
                 </div>
-                <h3 className="text-lg font-semibold mb-2 tracking-tight">{f.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{f.body}</p>
+                <h3 className="font-serif text-2xl md:text-3xl leading-tight mb-2 tracking-tight">
+                  {notes[0].title}
+                </h3>
+                <p className="text-muted-foreground text-sm md:text-base leading-relaxed">
+                  {notes[0].summary}
+                </p>
               </div>
+              <div className="inline-flex items-center gap-2 text-sm text-primary group-hover:gap-3 transition-all">
+                Akhri qoraalka <ArrowRight className="h-4 w-4" />
+              </div>
+            </Link>
+          </div>
+        </Container>
+      </section>
+
+      {/* LEARNING CATEGORIES */}
+      <section>
+        <Container size="wide" className="py-20">
+          <SectionHead
+            eyebrow="Qaybaha waxbarasho"
+            title="Dooro qaybta aad rabto inaad ka bilowdo."
+            intro="Mowduuc kasta wuxuu leeyahay qoraallo gaagaaban, cheat sheets iyo mashaariic. Bilow meesha kugu habboon."
+          />
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {categories.map((c) => (
+              <Link
+                key={c.slug}
+                to={`/topics/${c.slug}`}
+                className="group p-6 rounded-2xl card-elevated"
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <div className="h-11 w-11 rounded-xl bg-primary/10 text-primary grid place-items-center">
+                    <c.icon className="h-5 w-5" />
+                  </div>
+                  <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:translate-x-1 group-hover:text-foreground transition-all" />
+                </div>
+                <h3 className="font-serif text-2xl leading-tight mb-1">{c.label}</h3>
+                <p className="text-sm text-muted-foreground">{c.note}</p>
+              </Link>
             ))}
           </div>
         </Container>
       </section>
 
-      {/* WORKFLOW VISUAL */}
-      <section>
-        <Container className="py-24">
+      {/* POPULAR NOTES */}
+      <section className="border-y border-border/60 bg-secondary/30">
+        <Container size="wide" className="py-20">
           <SectionHead
-            eyebrow="A day in the life"
-            title="Where analysts actually spend their time."
-            intro="A common surprise: cleaning and shaping data eats more of the week than the analysis itself. Every path here takes that seriously."
+            eyebrow="Qoraallada caanka ah"
+            title="Akhrin shan daqiiqo, faa'iido umurka oo dhan."
+            cta={{ label: "Dhammaan qoraallada", to: "/notes" }}
           />
-          <div className="grid gap-8 lg:grid-cols-[1fr_1.2fr] items-center">
-            <DonutChartCard
-              title="Typical analyst week"
-              caption="Approximate split across four core activities."
-              data={timeSplit}
-            />
-            <ol className="space-y-3">
-              {[
-                { icon: Database, label: "Collect", body: "Pull data from files, warehouses, APIs, or spreadsheets." },
-                { icon: Code2, label: "Clean", body: "Fix types, trim strings, join sources, and reconcile totals." },
-                { icon: LineIcon, label: "Analyze", body: "Aggregate, model, and test the hypothesis that started it all." },
-                { icon: BarChart3, label: "Communicate", body: "Turn the finding into a chart, memo, or dashboard someone can act on." },
-              ].map((s, i) => (
-                <li key={s.label} className="flex gap-4 p-4 rounded-xl border border-border/70 bg-card">
-                  <div className="h-10 w-10 shrink-0 rounded-lg bg-primary/10 text-primary grid place-items-center">
-                    <s.icon className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-mono text-muted-foreground mb-0.5">Step {i + 1}</div>
-                    <div className="font-semibold text-foreground">{s.label}</div>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{s.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {popularNotes.map((n) => (
+              <Link
+                key={n.slug}
+                to={`/notes/${n.slug}`}
+                className="group p-6 rounded-2xl card-elevated flex flex-col"
+              >
+                <div className="flex items-center gap-2 mb-3">
+                  <Badge variant="outline">{n.category}</Badge>
+                  <span className="text-xs text-muted-foreground font-mono">{n.minutes} daq</span>
+                </div>
+                <h3 className="font-serif text-xl leading-snug mb-2 tracking-tight">{n.title}</h3>
+                <p className="text-sm text-muted-foreground line-clamp-3 mb-4 flex-1">{n.summary}</p>
+                <div className="text-sm inline-flex items-center gap-1 text-foreground/80 group-hover:gap-2 group-hover:text-foreground transition-all">
+                  Akhri <ArrowRight className="h-4 w-4" />
+                </div>
+              </Link>
+            ))}
           </div>
         </Container>
       </section>
 
-      {/* ROADMAP TEASER */}
-      <section className="border-y border-border/60 bg-mesh">
-        <Container className="py-24">
-          <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] items-center">
-            <div>
-              <div className="text-xs font-medium uppercase tracking-widest text-muted-foreground mb-4 flex items-center gap-2">
-                <RouteIcon className="h-3.5 w-3.5" /> Roadmap
-              </div>
-              <h2 className="font-serif text-4xl md:text-5xl leading-tight mb-4 text-balance tracking-tight">
-                One path from spreadsheet to first analyst job.
-              </h2>
-              <p className="text-muted-foreground leading-relaxed mb-6 max-w-md">
-                Not sure where to begin? The roadmap orders every path into a single sequence. Follow it,
-                skip what you know, and finish with a portfolio.
-              </p>
-              <Button asChild variant="outline">
-                <Link to="/roadmap">Open the roadmap <ArrowRight className="h-4 w-4" /></Link>
-              </Button>
-            </div>
-            <ol className="relative border-l border-border/70 pl-6 space-y-4">
-              {[
-                { s: "Excel", t: "14h" },
-                { s: "SQL", t: "18h" },
-                { s: "Python", t: "22h" },
-                { s: "Power BI", t: "10h" },
-                { s: "Statistics", t: "12h" },
-                { s: "Portfolio", t: "3 projects" },
-                { s: "Career", t: "Interview prep" },
-              ].map((step, i) => (
-                <li key={step.s} className="relative">
-                  <span className="absolute -left-[29px] top-0.5 h-4 w-4 rounded-full border-2 border-primary bg-background grid place-items-center text-[9px] font-mono text-primary">
-                    {i + 1}
-                  </span>
-                  <div className="flex items-center justify-between rounded-lg border border-border/60 bg-card px-4 py-3">
-                    <span className="font-medium">{step.s}</span>
-                    <span className="text-xs font-mono text-muted-foreground">{step.t}</span>
-                  </div>
-                </li>
-              ))}
-            </ol>
+      {/* CHEAT SHEETS */}
+      <section>
+        <Container size="wide" className="py-20">
+          <SectionHead
+            eyebrow="Cheat sheets degdeg ah"
+            title="Reference cards hal bog ah oo aad had iyo jeer ku laabatid."
+            cta={{ label: "Dhammaan cheat sheets", to: "/cheatsheets" }}
+          />
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {popularCheats.map((c) => (
+              <Link
+                key={c.slug}
+                to={`/cheatsheets/${c.slug}`}
+                className="group p-5 rounded-xl card-elevated"
+              >
+                <div className="h-9 w-9 rounded-lg bg-primary/10 text-primary grid place-items-center mb-3">
+                  <BookOpen className="h-4 w-4" />
+                </div>
+                <div className="text-xs text-muted-foreground uppercase tracking-widest mb-1">{c.category}</div>
+                <h3 className="font-medium leading-tight mb-2">{c.title}</h3>
+                <p className="text-xs text-muted-foreground line-clamp-2">{c.summary}</p>
+              </Link>
+            ))}
           </div>
         </Container>
       </section>
 
       {/* FEATURED PROJECTS */}
-      <section>
-        <Container className="py-24">
+      <section className="border-y border-border/60 bg-secondary/30">
+        <Container size="wide" className="py-20">
           <SectionHead
-            eyebrow="Featured projects"
-            title="Build something worth linking."
-            intro="Every project comes with a dataset recommendation, an expected outcome, and a step-by-step brief."
-            cta={{ label: "Project library", to: "/projects" }}
+            eyebrow="Mashaariicda la doorbiday"
+            title="Wax dhaqameed dhis oo aad ku dari karto CV-gaaga."
+            cta={{ label: "Maktabadda mashaariicda", to: "/projects" }}
           />
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-3">
             {featuredProjects.map((p) => (
               <Link
                 key={p.slug}
                 to={`/projects/${p.slug}`}
-                className="group block p-6 rounded-xl card-elevated"
+                className="group block p-6 rounded-2xl card-elevated"
               >
                 <div className="flex items-center gap-2 mb-4">
                   <Badge variant="outline">{p.difficulty}</Badge>
@@ -271,7 +238,7 @@ const Home = () => {
                 <h3 className="font-serif text-2xl mb-3 leading-tight">{p.title}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-6 line-clamp-3">{p.summary}</p>
                 <div className="text-sm inline-flex items-center gap-1 text-foreground group-hover:gap-2 transition-all">
-                  Read the brief <ArrowRight className="h-4 w-4" />
+                  Fur mashruuca <ArrowRight className="h-4 w-4" />
                 </div>
               </Link>
             ))}
@@ -279,30 +246,28 @@ const Home = () => {
         </Container>
       </section>
 
-      {/* LATEST LESSONS */}
-      <section className="border-y border-border/60 bg-secondary/30">
-        <Container className="py-24">
+      {/* INTERVIEW */}
+      <section>
+        <Container size="wide" className="py-20">
           <SectionHead
-            eyebrow="Latest lessons"
-            title="Pick one and read for ten minutes."
+            eyebrow="Su'aalaha interview-ka"
+            title="U diyaari shaqada xigta kaa filan."
+            cta={{ label: "Dhammaan tracks", to: "/interview" }}
           />
-          <div className="grid gap-3">
-            {latestLessons.map((l) => (
+          <div className="grid gap-5 md:grid-cols-3">
+            {topInterview.map((t) => (
               <Link
-                key={l.slug + l.path.slug}
-                to={`/paths/${l.path.slug}/lessons/${l.slug}`}
-                className="group flex items-center justify-between gap-4 p-5 rounded-lg card-elevated"
+                key={t.slug}
+                to={`/interview/${t.slug}`}
+                className="group p-6 rounded-2xl card-elevated"
               >
-                <div className="min-w-0">
-                  <div className="text-xs text-muted-foreground uppercase tracking-widest mb-1">
-                    {l.path.title}
-                  </div>
-                  <div className="font-medium truncate">{l.title}</div>
-                  <div className="text-sm text-muted-foreground line-clamp-1">{l.summary}</div>
+                <div className="h-10 w-10 rounded-lg bg-primary/10 text-primary grid place-items-center mb-4">
+                  <MessageSquare className="h-5 w-5" />
                 </div>
-                <div className="flex items-center gap-4 shrink-0">
-                  <span className="text-xs font-mono text-muted-foreground">{l.minutes} min</span>
-                  <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:translate-x-0.5 group-hover:text-foreground transition-all" />
+                <h3 className="font-serif text-xl leading-tight mb-2">{t.title}</h3>
+                <p className="text-sm text-muted-foreground mb-4">{t.summary}</p>
+                <div className="text-xs text-muted-foreground font-mono">
+                  {t.questions.length} su'aalo · {t.category}
                 </div>
               </Link>
             ))}
@@ -310,46 +275,55 @@ const Home = () => {
         </Container>
       </section>
 
-      {/* TOOLS */}
-      <section>
-        <Container className="py-24">
+      {/* GLOSSARY TEASER */}
+      <section className="border-y border-border/60 bg-secondary/30">
+        <Container size="wide" className="py-20">
           <SectionHead
-            eyebrow="Frequently used tools"
-            title="The stack we teach with."
+            eyebrow="Erey-bixinta"
+            title="Ereyada farsamada oo si Soomaali ah loo sharaxay."
+            cta={{ label: "Dhammaan ereyada", to: "/glossary" }}
           />
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
-            {tools.map((t) => (
-              <div key={t.name} className="p-5 rounded-lg card-elevated text-center">
-                <div className="font-serif text-2xl">{t.name}</div>
-                <div className="text-xs text-muted-foreground uppercase tracking-widest mt-1">{t.note}</div>
-              </div>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {glossaryTeaser.map((t) => (
+              <Link
+                key={t.term}
+                to={`/glossary`}
+                className="p-4 rounded-xl border border-border/60 bg-card hover:border-primary/40 transition-colors"
+              >
+                <div className="flex items-center gap-2 mb-1.5">
+                  <span className="font-medium">{t.term}</span>
+                  <span className="text-[10px] uppercase tracking-widest text-muted-foreground">{t.category}</span>
+                </div>
+                <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">{t.definition}</p>
+              </Link>
             ))}
           </div>
         </Container>
       </section>
 
-      {/* CTA */}
+      {/* COMMUNITY RESOURCES */}
       <section>
-        <Container className="pb-24">
-          <div className="relative overflow-hidden rounded-3xl border border-border/60 p-10 md:p-16 text-center bg-gradient-to-br from-primary/10 via-info/5 to-transparent">
-            <div className="absolute inset-0 bg-grid opacity-40" aria-hidden />
-            <div className="relative">
-              <div className="mx-auto mb-6 h-12 w-12 rounded-2xl bg-primary text-primary-foreground grid place-items-center shadow-glow">
-                <Code2 className="h-6 w-6" />
+        <Container size="wide" className="py-20">
+          <SectionHead
+            eyebrow="Ilaha bulshada"
+            title="Buugag, datasets, iyo qalab la doorbiday."
+            cta={{ label: "Ilaha oo dhan", to: "/resources" }}
+          />
+          <Link
+            to="/resources"
+            className="group flex items-center justify-between gap-4 p-6 rounded-2xl border border-border/60 bg-gradient-to-br from-primary/5 via-info/5 to-transparent hover:border-primary/40 transition-all"
+          >
+            <div className="flex items-center gap-4">
+              <div className="h-12 w-12 rounded-xl bg-primary text-primary-foreground grid place-items-center shadow-glow">
+                <Library className="h-6 w-6" />
               </div>
-              <h2 className="font-serif text-4xl md:text-5xl leading-tight mb-4 text-balance tracking-tight">
-                Start with the first lesson.
-              </h2>
-              <p className="text-muted-foreground max-w-xl mx-auto mb-8">
-                No sign-up. No paywall. Open Excel or a text editor and follow along.
-              </p>
-              <Button asChild size="lg" className="shadow-glow">
-                <Link to="/paths/excel/lessons/getting-started">
-                  Begin: Getting comfortable in a spreadsheet <ArrowRight className="h-4 w-4" />
-                </Link>
-              </Button>
+              <div>
+                <h3 className="font-serif text-xl leading-tight">Buugag, datasets iyo tutorials la doorbiday</h3>
+                <p className="text-sm text-muted-foreground">Ilaha ugu wanaagsan ee ay LearnData ku talisay ardayda.</p>
+              </div>
             </div>
-          </div>
+            <ArrowRight className="h-5 w-5 text-primary group-hover:translate-x-1 transition-transform" />
+          </Link>
         </Container>
       </section>
     </div>
@@ -362,13 +336,13 @@ function SectionHead({
   eyebrow: string; title: string; intro?: string; cta?: { label: string; to: string };
 }) {
   return (
-    <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+    <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
       <div className="max-w-2xl">
         <div className="text-xs font-semibold uppercase tracking-widest text-primary mb-3">
           {eyebrow}
         </div>
-        <h2 className="font-serif text-3xl md:text-5xl leading-[1.05] text-balance tracking-tight">{title}</h2>
-        {intro && <p className="mt-4 text-muted-foreground leading-relaxed text-pretty">{intro}</p>}
+        <h2 className="font-serif text-3xl md:text-4xl leading-[1.1] text-balance tracking-tight">{title}</h2>
+        {intro && <p className="mt-3 text-muted-foreground leading-relaxed text-pretty">{intro}</p>}
       </div>
       {cta && (
         <Link

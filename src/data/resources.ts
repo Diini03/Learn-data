@@ -1,28 +1,18 @@
 import type { Resource } from "./types";
 
 export const resources: Resource[] = [
-  { title: "Storytelling with Data", kind: "Book", author: "Cole Nussbaumer Knaflic", description: "A practical guide to communicating with charts that respect your audience's time." },
-  { title: "The Truthful Art", kind: "Book", author: "Alberto Cairo", description: "How to think about visualization when the goal is understanding, not decoration." },
-  { title: "SQL for Data Analysis", kind: "Book", author: "Cathy Tanimura", description: "A modern take on SQL focused on the questions analysts actually ask." },
-  { title: "Naked Statistics", kind: "Book", author: "Charles Wheelan", description: "Statistical thinking without the equations. A great first read." },
-
-  { title: "Retail sample orders (CSV)", kind: "Dataset", description: "5,000 orders across 12 months with region, product, and customer id. Good for pivots and joins." },
-  { title: "Employee dataset (CSV)", kind: "Dataset", description: "Synthetic HR data — salaries, tenure, departments. Useful for correlation and regression practice." },
-  { title: "Public NYC Taxi trips", kind: "Dataset", description: "A classic large dataset for testing your SQL and Pandas at scale." },
-
-  { title: "Excel shortcuts (Windows + Mac)", kind: "Shortcut", description: "A one-page PDF covering the 40 shortcuts that speed up daily work." },
-  { title: "SQL keywords quick reference", kind: "Cheat Sheet", description: "SELECT, JOIN, WINDOW, and CTE syntax in one place." },
-  { title: "Pandas cheat sheet", kind: "Cheat Sheet", description: "The 30 Pandas methods you use most often, with tiny examples." },
-  { title: "DAX quick reference", kind: "Cheat Sheet", description: "CALCULATE, time intelligence, and iterators — with when to use each." },
-
-  { title: "50 SQL interview questions", kind: "Interview", description: "Real questions grouped by difficulty, with hints. Solutions in a separate file." },
-  { title: "Case study framework", kind: "Interview", description: "A repeatable structure for analytical case interviews — problem, metric, approach." },
-
-  { title: "How to write a data analyst résumé", kind: "Career", description: "What hiring managers look for in the first six seconds." },
-  { title: "Negotiating your first offer", kind: "Career", description: "A short guide to reading a job offer and asking for more without burning bridges." },
-
-  { title: "Kaggle", kind: "Link", href: "https://www.kaggle.com/", description: "Datasets and public notebooks. A good place to find inspiration and practice." },
-  { title: "Mode SQL tutorial", kind: "Link", href: "https://mode.com/sql-tutorial", description: "Free, well-written SQL tutorial from basic to advanced." },
-
-  { title: "Small orders practice file (XLSX)", kind: "Practice", description: "500 rows perfect for practicing SUMIFS and pivot tables." },
+  { title: "Storytelling with Data", kind: "Book", author: "Cole Nussbaumer Knaflic", description: "Buug ku saabsan sida xogta loogu sheekeeyo iyadoo la isticmaalayo jaantusyo cad." },
+  { title: "The Truthful Art", kind: "Book", author: "Alberto Cairo", description: "Sida loo fakaro visualization-ka marka hadafku yahay fahamka — ma aha qurxinta." },
+  { title: "SQL for Data Analysis", kind: "Book", author: "Cathy Tanimura", description: "Buug SQL ah oo diirada saara su'aalaha analysts-ku dhab ahaan iska weydiiyaan." },
+  { title: "Naked Statistics", kind: "Book", author: "Charles Wheelan", description: "Fakerka tirakoobka la'aan xisaab qoto dheer. Bilow wanaagsan." },
+  { title: "Retail sample orders (CSV)", kind: "Dataset", description: "5,000 dalab 12 bilood ah oo leh gobol, alaab iyo customer id. Ku fiican pivots iyo joins." },
+  { title: "Employee dataset (CSV)", kind: "Dataset", description: "Xog HR synthetic ah — mushahar, jiritaan, waaxo. Waxtar u leh correlation iyo regression." },
+  { title: "NYC Taxi trips", kind: "Dataset", description: "Dataset weyn oo caan ah — tijaabinta SQL iyo Pandas heerka weyn." },
+  { title: "Excel shortcuts (Windows + Mac)", kind: "Shortcut", description: "PDF hal bog ah oo koobaya 40 shortcut oo xawaareeya shaqada maalinlaha." },
+  { title: "50 SQL interview questions", kind: "Interview", description: "Su'aalo dhab ah oo kala heer heer ah, hint leh. Xalka fayl kale." },
+  { title: "Case study framework", kind: "Interview", description: "Qaab dib loo isticmaali karo — dhibaato, metric, hab." },
+  { title: "Sida loo qoro CV analyst-ka", kind: "Career", description: "Waxa hiring managers-ku eegaan lixda ilbiriqsi ee ugu horreeya." },
+  { title: "La-doodista offer-ka koowaad", kind: "Career", description: "Hage kooban oo lagu akhriyo offer shaqo oo aad ku codsato in la kordhiyo iyadoon la burburin xiriirka." },
+  { title: "Kaggle", kind: "Link", href: "https://www.kaggle.com/", description: "Datasets iyo notebooks dadweyne. Meel wanaagsan oo lagu helo dhiirigelin iyo tijaabin." },
+  { title: "Mode SQL tutorial", kind: "Link", href: "https://mode.com/sql-tutorial", description: "Barnaamij SQL bilaash ah oo si wanaagsan loo qoray, bilaw ilaa sare." },
 ];

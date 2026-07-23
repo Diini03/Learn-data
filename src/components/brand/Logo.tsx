@@ -1,9 +1,10 @@
 import { cn } from "@/lib/utils";
 
 /**
- * LearnData logomark: ascending bar chart with a data-node
- * dot forming an implicit "L". Uses currentColor so it inherits
- * from parent text color (works in light + dark).
+ * LearnData logomark — an "L" stroke that terminates in a
+ * constellation of data points. Uses currentColor for the frame
+ * and the primary-foreground token for the inner marks so it
+ * reads clean in light and dark.
  */
 export function LogoMark({ className }: { className?: string }) {
   return (
@@ -15,17 +16,22 @@ export function LogoMark({ className }: { className?: string }) {
       className={cn("h-full w-full", className)}
     >
       <defs>
-        <linearGradient id="ld-g" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id="ld-g" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="currentColor" stopOpacity="1" />
-          <stop offset="100%" stopColor="currentColor" stopOpacity="0.72" />
+          <stop offset="100%" stopColor="currentColor" stopOpacity="0.78" />
         </linearGradient>
       </defs>
-      <rect x="0" y="0" width="32" height="32" rx="7" fill="url(#ld-g)" />
+      <rect x="0" y="0" width="32" height="32" rx="8" fill="url(#ld-g)" />
+      <g stroke="hsl(var(--primary-foreground))" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" fill="none">
+        <path d="M9 8 L9 23 L15 23" />
+      </g>
       <g fill="hsl(var(--primary-foreground))">
-        <rect x="7" y="18" width="3.6" height="7" rx="1" />
-        <rect x="12.6" y="14" width="3.6" height="11" rx="1" />
-        <rect x="18.2" y="10" width="3.6" height="15" rx="1" />
-        <circle cx="20" cy="7" r="2.1" />
+        <circle cx="22" cy="10" r="2.1" />
+        <circle cx="17.5" cy="16" r="1.5" opacity="0.75" />
+        <circle cx="23.5" cy="19.5" r="1.4" opacity="0.55" />
+      </g>
+      <g stroke="hsl(var(--primary-foreground))" strokeWidth="1" opacity="0.5" fill="none">
+        <path d="M22 10 L17.5 16 L23.5 19.5" />
       </g>
     </svg>
   );
