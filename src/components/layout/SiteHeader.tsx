@@ -8,12 +8,14 @@ import { LogoLockup } from "@/components/brand/Logo";
 import { cn } from "@/lib/utils";
 
 const navItems = [
-  { to: "/paths", label: "Paths" },
-  { to: "/projects", label: "Projects" },
-  { to: "/roadmap", label: "Roadmap" },
-  { to: "/resources", label: "Resources" },
-  { to: "/glossary", label: "Glossary" },
-  { to: "/about", label: "About" },
+  { to: "/notes", label: "Qoraallo" },
+  { to: "/cheatsheets", label: "Cheat Sheets" },
+  { to: "/topics/sql", label: "SQL" },
+  { to: "/topics/python", label: "Python" },
+  { to: "/topics/ml", label: "ML" },
+  { to: "/projects", label: "Mashaariic" },
+  { to: "/interview", label: "Interview" },
+  { to: "/glossary", label: "Erey-bixin" },
 ];
 
 export function SiteHeader() {
@@ -39,16 +41,17 @@ export function SiteHeader() {
             : "border-transparent bg-background/60 backdrop-blur-md"
         )}
       >
-        <div className="mx-auto max-w-6xl px-6 flex h-16 items-center justify-between gap-6">
+        <div className="mx-auto max-w-7xl px-6 flex h-16 items-center justify-between gap-6">
           <Link to="/" aria-label="LearnData home" className="shrink-0">
             <LogoLockup />
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-0.5" aria-label="Main">
+          <nav className="hidden xl:flex items-center gap-0.5" aria-label="Navigation">
             {navItems.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
+                end={item.to === "/"}
                 className={({ isActive }) =>
                   cn(
                     "relative px-3 py-1.5 text-sm rounded-md transition-colors",
@@ -73,10 +76,10 @@ export function SiteHeader() {
             <button
               onClick={() => setSearchOpen(true)}
               className="hidden sm:inline-flex items-center gap-2 h-9 px-2.5 pl-3 rounded-md border border-border/70 bg-secondary/40 text-sm text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
-              aria-label="Search"
+              aria-label="Raadi"
             >
               <Search className="h-4 w-4" />
-              <span>Search</span>
+              <span>Raadi…</span>
               <kbd className="ml-2 hidden md:inline-flex h-5 items-center rounded border border-border bg-background px-1.5 font-mono text-[10px] text-muted-foreground">
                 ⌘K
               </kbd>
@@ -86,19 +89,19 @@ export function SiteHeader() {
               size="icon"
               onClick={() => setSearchOpen(true)}
               className="sm:hidden"
-              aria-label="Search"
+              aria-label="Raadi"
             >
               <Search className="h-4 w-4" />
             </Button>
-            <Button variant="ghost" size="icon" onClick={toggle} aria-label="Toggle theme">
+            <Button variant="ghost" size="icon" onClick={toggle} aria-label="Beddel theme">
               {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </Button>
             <Button
               variant="ghost"
               size="icon"
-              className="lg:hidden"
+              className="xl:hidden"
               onClick={() => setMobileOpen((v) => !v)}
-              aria-label="Toggle menu"
+              aria-label="Fur menu"
               aria-expanded={mobileOpen}
             >
               {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -107,8 +110,8 @@ export function SiteHeader() {
         </div>
 
         {mobileOpen && (
-          <div className="lg:hidden border-t border-border/60 bg-background">
-            <nav className="mx-auto max-w-6xl px-6 py-3 flex flex-col" aria-label="Mobile">
+          <div className="xl:hidden border-t border-border/60 bg-background">
+            <nav className="mx-auto max-w-7xl px-6 py-3 flex flex-col" aria-label="Mobile">
               {navItems.map((item) => (
                 <NavLink
                   key={item.to}

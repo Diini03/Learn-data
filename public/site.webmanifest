@@ -1,9 +1,10 @@
 {
-  "name": "LearnData",
+  "name": "LearnData — Cilmiga xogta oo Soomaali ah",
   "short_name": "LearnData",
-  "description": "Learn data analysis through practice — Excel, SQL, Python, Power BI, Statistics.",
+  "description": "Xarunta Soomaaliyeed ee Data Analysis, SQL, Python, Excel, Power BI iyo Machine Learning.",
+  "lang": "so",
   "icons": [
-    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
   ],
   "theme_color": "#0d7a5f",
   "background_color": "#f5f3ee",

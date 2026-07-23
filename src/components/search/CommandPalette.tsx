@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   CommandDialog,
@@ -9,16 +9,18 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { useSearch } from "@/lib/search";
-import { useState } from "react";
-import { BookOpen, FolderKanban, Route as RouteIcon, Type, Library } from "lucide-react";
+import { BookOpen, FolderKanban, Route as RouteIcon, Type, Library, FileText, MessageSquare } from "lucide-react";
 
 const iconFor = (kind: string) => {
   switch (kind) {
-    case "Path": return RouteIcon;
-    case "Lesson": return BookOpen;
-    case "Project": return FolderKanban;
-    case "Term": return Type;
-    case "Resource": return Library;
+    case "Qoraal": return FileText;
+    case "Cheat Sheet": return BookOpen;
+    case "Mowduuc": return RouteIcon;
+    case "Cashar": return BookOpen;
+    case "Mashruuc": return FolderKanban;
+    case "Erey": return Type;
+    case "Interview": return MessageSquare;
+    case "Ilaha": return Library;
     default: return BookOpen;
   }
 };
@@ -47,17 +49,17 @@ export function CommandPalette({ open, setOpen }: { open: boolean; setOpen: (v: 
   return (
     <CommandDialog open={open} onOpenChange={setOpen}>
       <CommandInput
-        placeholder="Search lessons, projects, terms…"
+        placeholder="Raadi qoraallo, cheat sheets, mashaariic, ereyo…"
         value={q}
         onValueChange={setQ}
       />
       <CommandList>
         {!q && (
           <div className="p-6 text-center text-sm text-muted-foreground">
-            Start typing to search across paths, lessons, projects, glossary, and resources.
+            Bilow qorista si aad u raadiso qoraallo, cheat sheets, mashaariic, su'aalo interview iyo erey-bixin.
           </div>
         )}
-        {q && results.length === 0 && <CommandEmpty>No results.</CommandEmpty>}
+        {q && results.length === 0 && <CommandEmpty>Natiijo lama helin.</CommandEmpty>}
         {Object.entries(grouped).map(([kind, items]) => (
           <CommandGroup key={kind} heading={kind}>
             {items.map((r) => {
@@ -87,18 +89,17 @@ export function CommandPalette({ open, setOpen }: { open: boolean; setOpen: (v: 
       <div className="flex items-center justify-between gap-4 border-t border-border/60 px-3 py-2 text-[11px] text-muted-foreground">
         <div className="flex items-center gap-3">
           <span className="inline-flex items-center gap-1">
-            <kbd className="rounded border border-border bg-background px-1.5 font-mono">↑↓</kbd> navigate
+            <kbd className="rounded border border-border bg-background px-1.5 font-mono">↑↓</kbd> dhaqdhaqaaq
           </span>
           <span className="inline-flex items-center gap-1">
-            <kbd className="rounded border border-border bg-background px-1.5 font-mono">↵</kbd> open
+            <kbd className="rounded border border-border bg-background px-1.5 font-mono">↵</kbd> fur
           </span>
           <span className="inline-flex items-center gap-1">
-            <kbd className="rounded border border-border bg-background px-1.5 font-mono">esc</kbd> close
+            <kbd className="rounded border border-border bg-background px-1.5 font-mono">esc</kbd> xir
           </span>
         </div>
-        <span className="font-mono">LearnData · search</span>
+        <span className="font-mono">LearnData · raadinta</span>
       </div>
     </CommandDialog>
   );
 }
-

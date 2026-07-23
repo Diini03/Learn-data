@@ -30,14 +30,15 @@ const Glossary = () => {
     <div>
       <section className="relative overflow-hidden">
         <BackgroundMesh variant="soft" />
-        <Container className="relative py-16 md:py-24">
+        <Container className="relative py-16 md:py-20">
           <header className="max-w-3xl">
-            <div className="text-xs font-semibold uppercase tracking-widest text-primary mb-4">Glossary</div>
-            <h1 className="font-serif text-5xl md:text-6xl leading-[1.02] tracking-tight mb-6 text-balance">
-              The words analysts actually use.
+            <div className="text-xs font-semibold uppercase tracking-widest text-primary mb-4">Erey-bixin</div>
+            <h1 className="font-serif text-5xl md:text-6xl leading-[1.02] tracking-tight mb-4 text-balance">
+              Ereyada shaqada xogta — si Soomaali ah.
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed text-pretty">
-              Short, plain-English definitions. If a term is missing, it probably isn't worth learning yet.
+              Sharaxaad kooban oo si toos ah loo qoray. Haddii erey aad u baahantahay maqan yahay,
+              malaha waqti kuma qaadan doono in aad hadda barato.
             </p>
           </header>
         </Container>
@@ -50,7 +51,7 @@ const Glossary = () => {
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Search terms…"
+              placeholder="Raadi erey…"
               className="w-full pl-9 pr-3 h-10 rounded-lg border border-border bg-card text-sm focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20 transition"
             />
           </div>
@@ -65,14 +66,14 @@ const Glossary = () => {
                     : "border-border text-muted-foreground hover:text-foreground hover:border-primary/40"
                 }`}
               >
-                {c}
+                {c === "All" ? "Dhammaan" : c}
               </button>
             ))}
           </div>
         </div>
 
         {filtered.length === 0 && (
-          <p className="text-sm text-muted-foreground py-16 text-center">No terms match.</p>
+          <p className="text-sm text-muted-foreground py-16 text-center">Wax lama helin.</p>
         )}
 
         <div className="space-y-12 pt-4">
@@ -93,7 +94,7 @@ const Glossary = () => {
                       {t.definition}
                       {t.example && (
                         <span className="block mt-2 text-sm text-muted-foreground italic">
-                          Example — {t.example}
+                          Tusaale — {t.example}
                         </span>
                       )}
                     </dd>
