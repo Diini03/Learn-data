@@ -100,6 +100,9 @@ const Home = () => {
         </Container>
       </section>
 
+      {/* AMBIENT QUOTE TICKER */}
+      <QuoteTicker />
+
       {/* TODAY'S TOPIC */}
       <section className="border-y border-border/60 bg-secondary/30">
         <Container size="wide" className="py-14">
