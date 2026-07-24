@@ -92,6 +92,10 @@ export default {
           "0%": { opacity: "0", transform: "translateY(18px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
+        "marquee": {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-50%)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -101,6 +105,7 @@ export default {
         "float-slower": "float-slower 22s ease-in-out infinite",
         "shimmer": "shimmer 2.4s linear infinite",
         "reveal-up": "reveal-up 0.7s cubic-bezier(0.22,1,0.36,1) both",
+        "marquee": "marquee 42s linear infinite",
       },
     },
   },

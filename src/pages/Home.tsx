@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { useState } from "react";
+
 import {
   ArrowRight,
   Search,
@@ -23,6 +23,7 @@ import { interviewTracks } from "@/data/interview";
 import { projects } from "@/data/projects";
 import { glossary } from "@/data/glossary";
 import { Badge } from "@/components/content/Badge";
+import { QuoteTicker } from "@/components/brand/QuoteTicker";
 
 const categories = [
   { slug: "sql", label: "SQL", icon: Database, note: "Query, JOIN, window functions" },
@@ -40,7 +41,7 @@ const topInterview = interviewTracks.slice(0, 3);
 const glossaryTeaser = glossary.slice(0, 8);
 
 const Home = () => {
-  const [q, setQ] = useState("");
+
 
   return (
     <div>
@@ -63,26 +64,24 @@ const Home = () => {
               erey-bixin dhamaystiran.
             </p>
 
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
+            <button
+              type="button"
+              onClick={() => {
+                window.dispatchEvent(
+                  new KeyboardEvent("keydown", { key: "k", metaKey: true })
+                );
               }}
-              className="relative max-w-xl mx-auto"
-              role="search"
+              className="group relative max-w-xl mx-auto w-full flex items-center justify-between h-14 pl-12 pr-3 rounded-2xl glass-strong shadow-lift text-left transition-all hover:border-primary/40"
+              aria-label="Fur raadinta"
             >
-              <label htmlFor="hero-search" className="sr-only">Raadi cilmi</label>
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-              <input
-                id="hero-search"
-                value={q}
-                onChange={(e) => setQ(e.target.value)}
-                placeholder="Raadi cilmi… tusaale: SQL JOIN, Pandas, DAX"
-                className="w-full h-14 pl-12 pr-28 rounded-2xl border border-border/70 bg-card/80 backdrop-blur text-[15px] shadow-soft focus:outline-none focus:border-primary/50 focus:ring-4 focus:ring-primary/10"
-              />
-              <kbd className="absolute right-4 top-1/2 -translate-y-1/2 hidden sm:inline-flex h-6 items-center rounded border border-border bg-background px-2 font-mono text-[10px] text-muted-foreground">
+              <span className="text-[15px] text-muted-foreground truncate">
+                Ka raadi SQL, Python, Cheat Sheets, ama Eeysinka Xogta…
+              </span>
+              <kbd className="hidden sm:inline-flex h-7 items-center rounded-md border border-border bg-background/80 px-2 font-mono text-[11px] text-muted-foreground">
                 ⌘K
               </kbd>
-            </form>
+            </button>
 
             <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs">
               {["SQL JOIN", "Pandas", "Pivot Table", "DAX", "Regression", "Overfitting"].map((tag) => (
@@ -98,6 +97,9 @@ const Home = () => {
           </div>
         </Container>
       </section>
+
+      {/* AMBIENT QUOTE TICKER */}
+      <QuoteTicker />
 
       {/* TODAY'S TOPIC */}
       <section className="border-y border-border/60 bg-secondary/30">

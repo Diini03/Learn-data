@@ -38,7 +38,10 @@ const App = () => (
               <Route path="/notes" element={<NotesIndex />} />
               <Route path="/notes/:slug" element={<NoteDetail />} />
               <Route path="/cheatsheets" element={<CheatsheetsIndex />} />
+              <Route path="/cheat-sheets" element={<CheatsheetsIndex />} />
               <Route path="/cheatsheets/:slug" element={<CheatsheetDetail />} />
+              <Route path="/cheat-sheets/:slug" element={<CheatsheetDetail />} />
+              <Route path="/topics/:hub" element={<TopicHub />} />
               <Route path="/topics/:hub" element={<TopicHub />} />
               <Route path="/interview" element={<InterviewIndex />} />
               <Route path="/interview/:track" element={<InterviewIndex />} />
