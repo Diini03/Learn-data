@@ -41,12 +41,7 @@ const App = () => (
               <Route path="/cheat-sheets" element={<CheatsheetsIndex />} />
               <Route path="/cheatsheets/:slug" element={<CheatsheetDetail />} />
               <Route path="/cheat-sheets/:slug" element={<CheatsheetDetail />} />
-              <Route path="/sql" element={<TopicHub />} />
-              <Route path="/python" element={<TopicHub />} />
-              <Route path="/excel" element={<TopicHub />} />
-              <Route path="/power-bi" element={<TopicHub />} />
-              <Route path="/machine-learning" element={<TopicHub />} />
-              <Route path="/statistics" element={<TopicHub />} />
+              <Route path="/topics/:hub" element={<TopicHub />} />
               <Route path="/topics/:hub" element={<TopicHub />} />
               <Route path="/interview" element={<InterviewIndex />} />
               <Route path="/interview/:track" element={<InterviewIndex />} />
