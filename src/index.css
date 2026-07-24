@@ -198,10 +198,24 @@
   }
 
   .card-elevated {
-    @apply bg-card border border-border/70 shadow-soft transition-all duration-200;
+    @apply bg-card border border-border/70 shadow-soft transition-all duration-300;
   }
   .card-elevated:hover {
-    @apply shadow-lift -translate-y-0.5 border-border;
+    @apply shadow-lift -translate-y-0.5 border-primary/40;
+  }
+
+  .glass {
+    @apply bg-card/60 backdrop-blur-xl border border-border/60;
+  }
+  .glass-strong {
+    @apply bg-background/80 backdrop-blur-2xl border border-border/70;
+  }
+
+  .bg-ambient {
+    background:
+      radial-gradient(1000px 700px at 12% -10%, hsl(var(--primary) / 0.10), transparent 60%),
+      radial-gradient(900px 600px at 100% 0%, hsl(var(--info) / 0.09), transparent 60%),
+      radial-gradient(800px 500px at 50% 110%, hsl(268 70% 55% / 0.08), transparent 60%);
   }
 
   .prose-lesson {
