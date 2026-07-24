@@ -23,6 +23,7 @@ import { interviewTracks } from "@/data/interview";
 import { projects } from "@/data/projects";
 import { glossary } from "@/data/glossary";
 import { Badge } from "@/components/content/Badge";
+import { QuoteTicker } from "@/components/brand/QuoteTicker";
 
 const categories = [
   { slug: "sql", label: "SQL", icon: Database, note: "Query, JOIN, window functions" },
