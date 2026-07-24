@@ -41,7 +41,7 @@ const topInterview = interviewTracks.slice(0, 3);
 const glossaryTeaser = glossary.slice(0, 8);
 
 const Home = () => {
-  const [q, setQ] = useState("");
+
 
   return (
     <div>
