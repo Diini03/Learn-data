@@ -4,19 +4,18 @@
 
 **Demo → [learndata.diinikahiye.online](https://learndata.diinikahiye.online)**
 
-LearnData waa xarun aqooneed loogu talagalay ardayda Soomaaliyeed ee doonaya inay bartaan cilmiga xogta. Halkii aad ku baran lahayd fasal video ah oo dhaadheer, LearnData wuxuu kuu bixiyaa qoraallo gaagaaban, cheat sheets, mashaariic, iyo su'aalo interview — dhammaan si Soomaali ah oo la fahmi karo.
+LearnData waa Web aqooneed loogu talagalay ardayda Soomaaliyeed ee doonaya inay bartaan (Data Analysis) cilmiga xogta. Halkii aad ku baran lahayd fasal video ah oo dhaadheer, LearnData wuxuu kuu bixiyaa qoraallo gaagaaban, cheat sheets, mashaariic, iyo su'aalo interview — dhammaan si Soomaali ah oo la fahmi karo.
 
 ## Muhiimadaha
 
 - **Qoraallo gaagaaban** — 3–7 daqiiqo mowduuc walba
 - **Cheat sheets** — reference cards hal bog ah (SQL, Pandas, Excel, DAX, Git, iyo kuwo kale)
 - **Mowduucyada waaweyn** — SQL · Python · Excel · Power BI · Statistics · Machine Learning
-- **Mashaariic dhab ah** — dataset, workflow iyo natiijo la filayo
+- **Projects dhab ah** — dataset, workflow iyo natiijo la filayo
 - **Su'aalaha interview-ka** — kala heer ah, jawaab kooban
 - **Erey-bixin dhamaystiran** — ereyada farsamada oo Soomaali ah loo sharaxay
 - **Raadin degdeg ah** — `⌘K` / `Ctrl+K` ku raadi wax kasta
 - **Light iyo Dark mode**
-- **Aan lahayn backend** — pure static Vite build
 
 ## Tech Stack
 
