@@ -18,88 +18,39 @@ export function useSearch(query: string): SearchResult[] {
   return useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return [];
-    const results: SearchResult[] = [];
+    const r: SearchResult[] = [];
 
     for (const n of notes) {
-      if (
-        n.title.toLowerCase().includes(q) ||
-        n.summary.toLowerCase().includes(q) ||
-        n.category.toLowerCase().includes(q)
-      ) {
-        results.push({
-          kind: "Qoraal",
-          title: n.title,
-          subtitle: `${n.category} · ${n.minutes} daq`,
-          href: `/notes/${n.slug}`,
-        });
-      }
+      if (n.title.toLowerCase().includes(q) || n.summary.toLowerCase().includes(q) || n.category.toLowerCase().includes(q))
+        r.push({ kind: "Qoraal", title: n.title, subtitle: `${n.category} · ${n.minutes} daq`, href: `/read/note/${n.slug}` });
     }
-
     for (const c of cheatsheets) {
-      if (c.title.toLowerCase().includes(q) || c.summary.toLowerCase().includes(q)) {
-        results.push({
-          kind: "Cheat Sheet",
-          title: c.title,
-          subtitle: c.category,
-          href: `/cheatsheets/${c.slug}`,
-        });
-      }
+      if (c.title.toLowerCase().includes(q) || c.summary.toLowerCase().includes(q))
+        r.push({ kind: "Cheat Sheet", title: c.title, subtitle: c.category, href: `/read/cheat/${c.slug}` });
     }
-
     for (const p of paths) {
-      if (p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q)) {
-        results.push({ kind: "Mowduuc", title: p.title, subtitle: p.subtitle, href: `/paths/${p.slug}` });
-      }
-      for (const l of p.lessons) {
-        if (l.title.toLowerCase().includes(q) || l.summary.toLowerCase().includes(q)) {
-          results.push({
-            kind: "Cashar",
-            title: l.title,
-            subtitle: `${p.title} · ${l.minutes} daq`,
-            href: `/paths/${p.slug}/lessons/${l.slug}`,
-          });
-        }
-      }
+      if (p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q))
+        r.push({ kind: "Mowduuc", title: p.title, subtitle: p.subtitle, href: `/#${p.slug === "power-bi" ? "powerbi" : p.slug === "statistics" ? "stats" : p.slug}` });
     }
-
     for (const pr of projects) {
-      if (pr.title.toLowerCase().includes(q) || pr.summary.toLowerCase().includes(q)) {
-        results.push({ kind: "Mashruuc", title: pr.title, subtitle: pr.summary, href: `/projects/${pr.slug}` });
-      }
+      if (pr.title.toLowerCase().includes(q) || pr.summary.toLowerCase().includes(q))
+        r.push({ kind: "Mashruuc", title: pr.title, subtitle: pr.summary, href: `/#today` });
     }
-
     for (const t of interviewTracks) {
-      if (t.title.toLowerCase().includes(q) || t.category.toLowerCase().includes(q)) {
-        results.push({
-          kind: "Interview",
-          title: t.title,
-          subtitle: `${t.questions.length} su'aalo`,
-          href: `/interview/${t.slug}`,
-        });
-      }
-      for (const q2 of t.questions) {
-        if (q2.q.toLowerCase().includes(q)) {
-          results.push({
-            kind: "Interview",
-            title: q2.q,
-            subtitle: `${t.title} · ${q2.level}`,
-            href: `/interview/${t.slug}`,
-          });
-        }
+      for (const qa of t.questions) {
+        if (qa.q.toLowerCase().includes(q))
+          r.push({ kind: "Interview", title: qa.q, subtitle: `${t.title} · ${qa.level}`, href: `/#interview` });
       }
     }
-
     for (const t of glossary) {
-      if (t.term.toLowerCase().includes(q) || t.definition.toLowerCase().includes(q)) {
-        results.push({ kind: "Erey", title: t.term, subtitle: t.category, href: `/glossary#${slugify(t.term)}` });
-      }
+      if (t.term.toLowerCase().includes(q) || t.definition.toLowerCase().includes(q))
+        r.push({ kind: "Erey", title: t.term, subtitle: t.category, href: `/#glossary` });
     }
-    for (const r of resources) {
-      if (r.title.toLowerCase().includes(q) || r.description.toLowerCase().includes(q)) {
-        results.push({ kind: "Ilaha", title: r.title, subtitle: r.kind, href: `/resources` });
-      }
+    for (const rs of resources) {
+      if (rs.title.toLowerCase().includes(q) || rs.description.toLowerCase().includes(q))
+        r.push({ kind: "Ilaha", title: rs.title, subtitle: rs.kind, href: `/#today` });
     }
-    return results.slice(0, 24);
+    return r.slice(0, 24);
   }, [query]);
 }
 
