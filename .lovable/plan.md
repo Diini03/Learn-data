@@ -1,128 +1,106 @@
-## LearnData → Somali knowledge hub (full redesign)
 
-Rebuild LearnData as **the Somali-language knowledge platform** for Data Analysis, SQL, Python, Excel, Power BI, Statistics, ML/AI, Git, and Career. Editorial feel (Apple Developer / Stripe Docs / Linear / Notion). Knowledge-first, not marketing.
+## LearnData 3.0 — The Knowledge Canvas
 
-Domain: `learndata.diinikahiye.online`.
-
----
-
-### 1. Brand & identity
-- New **LearnData** logomark (custom SVG): minimal geometric "LD" monogram with a subtle data motif. Variants: navbar mark, horizontal lockup, vertical lockup, favicon, app icon (192/512), maskable icon.
-- Update `favicon.svg`, `site.webmanifest`, `theme-color`, og tags.
-- Refresh design tokens in `index.css` + `tailwind.config.ts`: keep warm paper + emerald accent, tighten scale, add editorial serif display + Inter body + JetBrains Mono. Add subtle gradient-mesh + grid + noise backgrounds (respect `prefers-reduced-motion`).
-
-### 2. Language & voice
-- **All UI + content in natural Somali**, professional but simple. Keep English technical terms (JOIN, Regression, Dashboard, Feature Engineering…) and gloss them in Somali.
-- Rewrite every user-facing string: nav, buttons, empty states, footer, 404, search hints, meta descriptions.
-
-### 3. Information architecture (new routes)
-```
-/                         Home (knowledge hub)
-/notes                    Notes index (by category)
-/notes/:category/:slug    Note detail
-/cheatsheets              Cheat sheet index
-/cheatsheets/:slug        One-page cheat sheet
-/sql, /python, /excel,
-/powerbi, /ml, /statistics  Topic hubs (sectioned)
-/topics/:hub/:slug        Topic lesson
-/projects, /projects/:slug
-/interview                Interview hub
-/interview/:track         Q&A by track (SQL, Python, …)
-/glossary                 A–Z Somali glossary
-/resources                Curated community resources
-/search                   Full search results page
-/roadmap                  Learning roadmap
-/about
-```
-Replace current `/paths` model with **topic hubs + notes + cheat sheets**.
-
-### 4. Navigation
-Floating, sticky top nav: Home · Notes · Cheat Sheets · SQL · Python · Excel · Power BI · ML · Statistics · Projects · Interview · Resources · Glossary. Prominent **Search** (⌘K) with grouped results (Notes, Cheat Sheets, Topics, Projects, Glossary, Interview). Mobile: drawer with sectioned nav.
-
-### 5. Home page (knowledge, not marketing)
-Sections in order:
-1. Hero search bar ("Raadi cilmi…") + quick chips
-2. Maanta la baranayo (Today's topic)
-3. Qoraallada caanka ah (Popular notes)
-4. Qaybaha waxbarasho (Learning categories grid)
-5. Cheat sheets degdeg ah
-6. Maqaallada cusub
-7. Mowduucyada SQL ee caanka ah
-8. Mowduucyada Python ee caanka ah
-9. Mowduucyada ML ee caanka ah
-10. Mashaariicda la doorbiday
-11. Su'aalaha interview-ka
-12. Erey-bixin (Glossary teaser)
-13. Ilaha bulshada
-14. Footer
-
-### 6. Content model & seed data
-New `src/data/` structure:
-- `notes.ts` — { slug, category, title, summary, definition, diagram?, example, importantNotes[], commonMistakes[], practice, related[], minutes }
-- `cheatsheets.ts` — one-page reference cards (SQL, Excel, Pandas, NumPy, Matplotlib, DAX, Git, Linux, Markdown, Regex, Shortcuts)
-- `topics.ts` — hub → sections → lessons (short) for SQL, Python, Excel, Power BI, Statistics, ML
-- `projects.ts` — rewrite in Somali with overview, difficulty, dataset, workflow, skills, output, tech, preview
-- `interview.ts` — grouped Q&A per track
-- `glossary.ts` — A–Z Somali definitions
-- `resources.ts` — curated links
-
-Seed ~8–12 items per category with **original, handwritten Somali** content (short notes, 5-minute reads). No lorem, no clichés.
-
-### 7. Components (design system)
-Reusable, one language:
-- `NoteCard`, `CheatSheetCard`, `TopicCard`, `ProjectCard`, `InterviewCard`
-- `Timeline`, `Roadmap`, `Accordion`, `Tabs`, `ComparisonTable`
-- `Diagram` primitives: `Flow`, `Tree`, `Pipeline`, `MindMap` (SVG-based)
-- `Callout` variants: Tip (Talo), Warning (Digniin), Example (Tusaale), Note (Xusuusin)
-- `CodeBlock` (keep, add language chip + copy in Somali)
-- `SearchBar`, `SearchResults` (grouped, keyboard-first)
-- `ReadingProgress`, `TOC`, `Breadcrumbs`, `EmptyState`, `Badge`
-
-### 8. Visual learning
-Replace text with SVG diagrams wherever it teaches better: SQL JOIN venns, Pandas dataframe anatomy, ML train/test flow, confusion matrix, bias/variance, ETL pipeline, learning roadmap. Charts via existing Recharts wrappers.
-
-### 9. Search
-Extend `src/lib/search.ts` to index notes, cheat sheets, topic lessons, projects, glossary, interview, resources. Grouped results in `CommandPalette` and on `/search`. Fuzzy match, Somali + English tokens.
-
-### 10. SEO, metadata, deployment
-- `index.html`: title, description, canonical, og:*, twitter, theme-color for `learndata.diinikahiye.online`.
-- Per-route `<Seo>` via `react-helmet-async` (already wired) for notes/topics/projects/cheat sheets with Somali titles + descriptions.
-- `site.webmanifest`: name, short_name, description, icons (new), theme/background matching design.
-- `robots.txt` + `sitemap.xml` generated from routes/data.
-- JSON-LD: Organization + Article for notes.
-
-### 11. Accessibility & motion
-Keep existing wins: skip link, landmarks, `prefers-reduced-motion`, focus-visible, keyboard nav, ARIA on interactive controls. Extend to new components.
-
-### 12. README
-Rewrite fully in English (project meta) with: overview, mission (Somali audience), features, screenshots placeholders, folder structure, stack, install, roadmap, contributing, license, demo link.
-
-### 13. Cleanup
-- Remove `paths` data model + routes (`PathsIndex`, `PathDetail`, `LessonPage`) after migrating relevant content into notes/topics.
-- Remove any leftover XogBaro/marketing copy.
+Stop building LearnData like a "website" (navbar → hero → sections → footer). Rebuild it as a single, live, keyboard-driven **knowledge canvas** with modular panels, ambient motion, and near-zero page navigation. Fewer routes, more surfaces.
 
 ---
+
+### 1. New mental model
+
+Instead of pages, the app is a **workspace with panels**:
+
+```text
+┌─────────────────────────────────────────────────────────┐
+│  ▸ rail (icons only)   │      focus surface             │
+│    ─ today             │                                │
+│    ─ notes             │   [ active module renders ]    │
+│    ─ sql / py / etc    │                                │
+│    ─ cheatsheets       │                                │
+│    ─ interview         │                                │
+│    ─ glossary          │                                │
+│                        │                                │
+│  ─── ambient dock ───────────────────────────────────── │
+│  quote  ·  streak  ·  ⌘K search  ·  random note  ·  ☾   │
+└─────────────────────────────────────────────────────────┘
+```
+
+- **Left rail**: icon-only vertical nav, expands on hover. Replaces the top navbar.
+- **Focus surface**: the main area swaps content with Framer Motion (crossfade + subtle scale), no full route transitions.
+- **Ambient dock**: sticky bottom bar with rotating Somani quote, search trigger, "surprise me" note, theme toggle.
+- **Command palette (⌘K)** becomes the primary navigator, not a nice-to-have.
+
+### 2. Routes collapse
+
+From ~15 routes down to 5:
+
+- `/` — the canvas (rail + focus + dock). Panels swap in-place via URL hash or state (`/#sql`, `/#note/joins`).
+- `/read/:slug` — distraction-free reader for a note/cheatsheet/lesson (only route that leaves the canvas).
+- `/roadmap` — the interactive learning map (kept, redesigned).
+- `/about` — kept, minimal.
+- `*` — 404.
+
+Notes / cheatsheets / interview / topics / glossary all render as **panels inside `/`**, not separate pages. Deep links via hash.
+
+### 3. New surfaces (replacing "sections")
+
+Each panel is a self-contained module the user can pop into instantly:
+
+1. **Today panel** — one featured concept, one quote, one cheat, one interview Q. Auto-rotates daily.
+2. **Focus reader** — editorial single-column reader with TOC gutter, reading progress ring, keyboard nav (`j/k`).
+3. **Cheat grid** — masonry of dense cards; click flips card in place (no route change).
+4. **Track hubs** (SQL/Python/etc.) — one-screen dashboard: intro block, mini-map of lessons, top cheats, top interview Qs. All inline.
+5. **Interview shuffle** — flashcard-style Q&A, spacebar to reveal, arrow keys to navigate.
+6. **Glossary spotlight** — A–Z sidebar + definition card; type-ahead filter.
+7. **Ambient quote ticker** — becomes a first-class dock element, not a strip.
+
+### 4. Design system rebuild
+
+- **Typography**: keep Inter body, swap display serif to **Fraunces** (variable, more expressive than Instrument Serif) with optical sizing. Add **Geist Mono** for code. Larger type scale, tighter tracking on display.
+- **Palette**: dark-native, `#08090b` base, one accent (emerald `#4ade80`) + one secondary (amber). No gradient rainbows. Every surface uses opacity layers, not new hues.
+- **Materials**: three tiers — `matte` (flat card), `glass` (blur+border), `lifted` (glass + inner glow). Codified as utility classes.
+- **Radii**: consistent 14px cards, 8px controls, 999px pills. Kill mixed radii.
+- **Motion**: one spring config globally (`{ stiffness: 260, damping: 30 }`). Panel swap = crossfade + 8px rise. Hover = 1px lift + border brighten. Respect `prefers-reduced-motion`.
+- **Grid**: 12-col canvas with 24px gutter; panels snap to it.
+- **Iconography**: Lucide, 1.5px stroke, muted default → accent on active.
+
+### 5. Interactive extras (the "cool" layer)
+
+- **Auto-rotating quote** every 8s in the dock, with fade+slide.
+- **Streak indicator** (localStorage): "3 maalmood oo isku xigta." Small, in dock.
+- **Random note** button (`R` shortcut) — jumps focus surface to a random note.
+- **Kbd hints** — subtle key badges next to every actionable UI element.
+- **Live search** in dock — inline results dropdown, no modal needed for short queries; `⌘K` opens full palette.
+- **Theme**: dark default, light as an easter-egg toggle in dock.
+- **Cursor spotlight** — very subtle radial gradient follows cursor on the canvas (disabled on touch + reduced-motion).
+
+### 6. What gets removed
+
+- Top `SiteHeader` navbar (replaced by rail + dock).
+- `SiteFooter` (replaced by dock).
+- Standalone `/notes`, `/cheatsheets`, `/interview`, `/glossary`, `/topics/*`, `/projects*`, `/resources` routes — content still lives, but rendered as panels.
+- `BackgroundMesh` orbs (too generic) — replaced by cursor spotlight + single static grain.
+- Existing marquee `QuoteTicker` (replaced by dock quote).
+
+### 7. Delivery order
+
+1. Design tokens + fonts + material tiers in `index.css` / `tailwind.config.ts`.
+2. New shell: `CanvasLayout` with `Rail`, `FocusSurface`, `Dock`. Route reduction in `App.tsx`.
+3. Panel system: `<Panel id="sql">` registry + hash-based router + Framer Motion crossfade.
+4. Port existing content into panels: Today, Notes, Cheatsheets, Track hubs, Interview, Glossary.
+5. Focus reader route `/read/:slug` with TOC + progress + keyboard nav.
+6. Dock features: quote rotator, streak, random-note, live search, theme.
+7. Motion polish, keyboard shortcuts overlay (`?`), reduced-motion audit, a11y pass.
 
 ### Technical notes
-- Stack unchanged: React 18 + Vite + TS + Tailwind + shadcn + Recharts + React Router + react-helmet-async.
-- No backend; pure static. All content lives in `src/data/`.
-- Fonts loaded from Google Fonts (already Instrument Serif + Inter + JetBrains Mono).
-- Diagrams as hand-authored SVG components (no heavy libs).
-- Build stays under current bundle budget; lazy-load topic hubs.
 
-### Out of scope (this pass)
-- Auth / user accounts / progress sync
-- MDX authoring pipeline
-- i18n switcher (site is Somali-only for now)
-- Community submissions backend
+- Stack unchanged (React 18 + Vite + Tailwind + shadcn + Framer Motion + Recharts).
+- Panel router: lightweight, hash-based (`useSyncExternalStore` on `hashchange`) — no new dep.
+- All content stays in `src/data/`; no schema changes.
+- Reader route uses existing `LessonRenderer` / note detail markup, restyled.
+- Bundle: rail + dock + panels are all in the root chunk (single canvas); reader is lazy.
 
----
+### Out of scope
 
-### Delivery order
-1. Tokens + brand assets + nav + home shell
-2. Content model + seed data (notes, cheat sheets, topics)
-3. Topic hubs + note/cheat sheet pages
-4. Projects + Interview + Glossary + Resources rewrite
-5. Search extension + `/search` page
-6. SEO, manifest, sitemap, README
-7. QA pass: responsive, a11y, reduced motion, dark mode
+- Auth, backend, progress sync.
+- New content authoring.
+- i18n switcher (stays Somali).
