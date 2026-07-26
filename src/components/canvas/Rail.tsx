@@ -24,7 +24,7 @@ export function Rail() {
       initial={{ x: -12, opacity: 0 }}
       animate={{ x: 0, opacity: 1 }}
       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-      className="group/rail fixed left-0 top-0 z-30 h-dvh w-14 hover:w-56 transition-[width] duration-300 ease-out
+      className="group/rail fixed left-0 top-0 z-30 h-dvh w-14 md:w-56 transition-[width] duration-300 ease-out
                  border-r border-border/60 bg-background/70 backdrop-blur-xl flex flex-col"
       aria-label="Canvas rail"
     >
@@ -32,12 +32,13 @@ export function Rail() {
         <div className="h-6 w-6 rounded-md bg-primary/90 flex items-center justify-center shrink-0">
           <span className="font-serif text-background text-sm leading-none">L</span>
         </div>
-        <span className="font-serif text-lg tracking-tight opacity-0 group-hover/rail:opacity-100 transition-opacity whitespace-nowrap">
+        <span className="font-serif text-lg tracking-tight hidden md:inline whitespace-nowrap">
           LearnData
         </span>
       </div>
 
       <nav className="flex-1 overflow-y-auto py-3">
+
         {(["hub", "track", "ref"] as const).map((g, gi) => (
           <div key={g} className={cn(gi > 0 && "mt-3 pt-3 border-t border-border/40")}>
             {ITEMS.filter((i) => i.group === g).map((it) => {
