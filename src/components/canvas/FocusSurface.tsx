@@ -6,7 +6,7 @@ export function FocusSurface() {
   const { panel } = usePanel();
   const Panel = PANELS[panel];
   return (
-    <div className="pl-14 pt-6 pb-28 min-h-dvh">
+    <div className="pl-14 md:pl-56 pt-6 pb-28 min-h-dvh">
       <div className="mx-auto max-w-6xl px-6 md:px-10">
         <AnimatePresence mode="wait">
           <motion.div
