@@ -61,9 +61,7 @@ export function Rail() {
                     />
                   )}
                   <Icon className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-                  <span className="opacity-0 group-hover/rail:opacity-100 transition-opacity whitespace-nowrap">
-                    {it.label}
-                  </span>
+                  <span className="hidden md:inline whitespace-nowrap">{it.label}</span>
                 </button>
               );
             })}
@@ -71,9 +69,10 @@ export function Rail() {
         ))}
       </nav>
 
-      <div className="px-4 py-3 text-[10px] font-mono text-muted-foreground/60 border-t border-border/40 overflow-hidden whitespace-nowrap">
-        <span className="opacity-0 group-hover/rail:opacity-100 transition-opacity">v3.0 · canvas</span>
+      <div className="px-4 py-3 text-[10px] font-mono text-muted-foreground/60 border-t border-border/40 overflow-hidden whitespace-nowrap hidden md:block">
+        v3.0 · canvas
       </div>
+
     </motion.aside>
   );
 }
