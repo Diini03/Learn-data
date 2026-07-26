@@ -2,220 +2,161 @@
 @tailwind components;
 @tailwind utilities;
 
-/* LearnData Design System
- * Editorial, calm, focused on reading.
- * Warm paper base + emerald accent + subtle depth.
- * All colors HSL.
+/* LearnData 3.0 — The Knowledge Canvas
+ * Dark-native. One accent (emerald), one secondary (amber).
+ * Materials via opacity, not new hues.
  */
 
 @layer base {
   :root {
-    --background: 40 22% 97%;
-    --foreground: 220 20% 10%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 220 20% 10%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 220 20% 10%;
-
-    --primary: 158 62% 26%;
-    --primary-foreground: 40 30% 98%;
-    --primary-glow: 158 70% 42%;
-
-    --secondary: 40 18% 93%;
-    --secondary-foreground: 220 15% 18%;
-
-    --muted: 40 15% 95%;
-    --muted-foreground: 220 8% 42%;
-
-    --accent: 158 55% 28%;
-    --accent-foreground: 40 30% 98%;
-
-    --destructive: 0 72% 46%;
-    --destructive-foreground: 0 0% 100%;
-
-    --warning: 32 92% 48%;
-    --info: 210 85% 48%;
-    --success: 158 55% 35%;
-
-    --border: 40 12% 86%;
-    --input: 40 12% 86%;
-    --ring: 158 62% 26%;
-
-    --radius: 0.65rem;
-
-    --code-bg: 220 22% 11%;
-    --code-fg: 40 20% 92%;
-
-    --shadow-soft: 0 1px 2px hsl(220 20% 10% / 0.04), 0 8px 24px -12px hsl(220 20% 10% / 0.08);
-    --shadow-lift: 0 2px 4px hsl(220 20% 10% / 0.05), 0 20px 40px -20px hsl(220 20% 10% / 0.15);
-    --shadow-glow: 0 0 0 1px hsl(var(--primary) / 0.12), 0 20px 60px -20px hsl(var(--primary) / 0.35);
-
-    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
-    --gradient-mesh: radial-gradient(1200px 600px at 10% -10%, hsl(var(--primary) / 0.18), transparent 60%),
-                     radial-gradient(900px 500px at 100% 10%, hsl(var(--info) / 0.15), transparent 55%),
-                     radial-gradient(700px 400px at 50% 110%, hsl(var(--warning) / 0.12), transparent 60%);
-
-    --sidebar-background: 40 22% 97%;
-    --sidebar-foreground: 220 15% 20%;
-    --sidebar-primary: 158 62% 26%;
-    --sidebar-primary-foreground: 40 30% 98%;
-    --sidebar-accent: 40 18% 93%;
-    --sidebar-accent-foreground: 220 15% 15%;
-    --sidebar-border: 40 12% 86%;
-    --sidebar-ring: 158 62% 26%;
-  }
-
-  .dark {
-    /* LearnData 2.0 — editorial dark, #0a0c10 base with slate depth */
-    --background: 220 30% 5%;
+    --background: 220 12% 6%;
     --foreground: 40 15% 96%;
 
-    --card: 220 24% 8%;
+    --card: 220 12% 8%;
     --card-foreground: 40 15% 96%;
 
-    --popover: 220 26% 7%;
+    --popover: 220 14% 7%;
     --popover-foreground: 40 15% 96%;
 
-    --primary: 158 72% 55%;
-    --primary-foreground: 220 30% 5%;
-    --primary-glow: 168 82% 62%;
+    --primary: 152 76% 56%;
+    --primary-foreground: 220 20% 6%;
+    --primary-glow: 152 82% 66%;
 
-    --secondary: 220 20% 11%;
-    --secondary-foreground: 40 15% 96%;
+    --secondary: 220 10% 12%;
+    --secondary-foreground: 40 15% 92%;
 
-    --muted: 220 20% 10%;
-    --muted-foreground: 220 10% 62%;
+    --muted: 220 10% 11%;
+    --muted-foreground: 220 8% 60%;
 
-    --accent: 168 78% 58%;
-    --accent-foreground: 220 30% 5%;
+    --accent: 38 92% 62%;                 /* amber, editorial highlight */
+    --accent-foreground: 220 20% 6%;
 
     --destructive: 350 78% 62%;
     --destructive-foreground: 0 0% 100%;
 
     --warning: 38 95% 62%;
     --info: 200 90% 62%;
-    --success: 158 62% 58%;
+    --success: 152 72% 56%;
 
-    --border: 220 15% 15%;
-    --input: 220 15% 15%;
-    --ring: 158 72% 55%;
+    --border: 220 8% 14%;
+    --input: 220 8% 14%;
+    --ring: 152 76% 56%;
 
-    --code-bg: 220 28% 6%;
+    --radius: 0.875rem;   /* 14px cards */
+
+    --code-bg: 220 18% 5%;
     --code-fg: 40 15% 92%;
 
-    --shadow-soft: 0 1px 2px hsl(0 0% 0% / 0.5), 0 12px 32px -12px hsl(0 0% 0% / 0.7);
-    --shadow-lift: 0 4px 8px hsl(0 0% 0% / 0.55), 0 24px 60px -20px hsl(0 0% 0% / 0.8);
+    --shadow-soft: 0 1px 0 hsl(0 0% 100% / 0.03) inset, 0 8px 24px -12px hsl(0 0% 0% / 0.55);
+    --shadow-lift: 0 1px 0 hsl(0 0% 100% / 0.05) inset, 0 24px 60px -20px hsl(0 0% 0% / 0.75);
     --shadow-glow: 0 0 0 1px hsl(var(--primary) / 0.25), 0 20px 80px -20px hsl(var(--primary) / 0.35);
 
-    --gradient-mesh: radial-gradient(1200px 700px at 15% -10%, hsl(158 72% 45% / 0.18), transparent 60%),
-                     radial-gradient(900px 600px at 100% 5%, hsl(200 90% 55% / 0.14), transparent 60%),
-                     radial-gradient(800px 500px at 50% 110%, hsl(268 70% 55% / 0.12), transparent 60%);
-
-    --sidebar-background: 220 30% 5%;
+    /* editorial light variant kept as easter-egg */
+    --sidebar-background: 220 12% 6%;
     --sidebar-foreground: 40 15% 96%;
-    --sidebar-primary: 158 72% 55%;
-    --sidebar-primary-foreground: 220 30% 5%;
-    --sidebar-accent: 220 20% 10%;
+    --sidebar-primary: 152 76% 56%;
+    --sidebar-primary-foreground: 220 20% 6%;
+    --sidebar-accent: 220 10% 11%;
     --sidebar-accent-foreground: 40 15% 96%;
-    --sidebar-border: 220 15% 15%;
-    --sidebar-ring: 158 72% 55%;
+    --sidebar-border: 220 8% 14%;
+    --sidebar-ring: 152 76% 56%;
+  }
+
+  .light {
+    --background: 40 22% 97%;
+    --foreground: 220 20% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 8%;
+    --primary: 152 62% 30%;
+    --primary-foreground: 40 30% 98%;
+    --primary-glow: 152 68% 42%;
+    --secondary: 40 18% 93%;
+    --secondary-foreground: 220 15% 18%;
+    --muted: 40 15% 95%;
+    --muted-foreground: 220 8% 42%;
+    --accent: 32 92% 48%;
+    --accent-foreground: 40 30% 98%;
+    --border: 40 12% 86%;
+    --input: 40 12% 86%;
+    --ring: 152 62% 30%;
+    --code-bg: 220 22% 11%;
+    --code-fg: 40 20% 92%;
   }
 }
 
 @layer base {
-  * {
-    @apply border-border;
-  }
-  html {
-    scroll-behavior: smooth;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-  }
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
   body {
     @apply bg-background text-foreground;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     font-feature-settings: 'ss01', 'cv11', 'cv02', 'cv03';
-    font-variation-settings: normal;
+    background-image:
+      radial-gradient(1200px 700px at 15% -10%, hsl(var(--primary) / 0.06), transparent 60%),
+      radial-gradient(900px 600px at 100% 10%, hsl(var(--accent) / 0.05), transparent 60%);
+    background-attachment: fixed;
   }
-  ::selection {
-    @apply bg-primary/20 text-foreground;
-  }
-  :focus-visible {
-    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background rounded-sm;
-  }
-  h1, h2, h3, h4 {
-    letter-spacing: -0.02em;
-  }
+  ::selection { @apply bg-primary/25 text-foreground; }
+  :focus-visible { @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background rounded-sm; }
+  h1, h2, h3, h4 { letter-spacing: -0.02em; }
 }
 
 @layer utilities {
   .font-serif {
-    font-family: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-    font-weight: 400;
-    letter-spacing: -0.015em;
+    font-family: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+    font-optical-sizing: auto;
+    font-variation-settings: "opsz" 96, "SOFT" 50;
+    letter-spacing: -0.02em;
   }
   .font-mono {
     font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     font-feature-settings: 'ss01', 'ss02', 'calt';
   }
-  .text-balance {
-    text-wrap: balance;
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+
+  /* ---- Material tiers ---- */
+  .matte {
+    @apply bg-card/70 border border-border/70 rounded-[14px];
   }
-  .text-pretty {
-    text-wrap: pretty;
+  .glass {
+    @apply bg-card/40 backdrop-blur-xl border border-white/[0.06] rounded-[14px];
+    box-shadow: var(--shadow-soft);
+  }
+  .lifted {
+    @apply bg-card/50 backdrop-blur-2xl border border-white/[0.08] rounded-[14px];
+    box-shadow: var(--shadow-lift), inset 0 1px 0 hsl(0 0% 100% / 0.04);
+  }
+  .glass-strong {
+    @apply bg-background/70 backdrop-blur-2xl border border-white/[0.07] rounded-[14px];
   }
 
-  .gradient-text {
-    background: var(--gradient-primary);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  .hover-lift {
+    @apply transition-all duration-300;
+  }
+  .hover-lift:hover {
+    transform: translateY(-1px);
+    border-color: hsl(var(--primary) / 0.35);
   }
 
   .shadow-soft { box-shadow: var(--shadow-soft); }
   .shadow-lift { box-shadow: var(--shadow-lift); }
   .shadow-glow { box-shadow: var(--shadow-glow); }
 
-  .bg-mesh { background-image: var(--gradient-mesh); }
-
-  .bg-grid {
-    background-image:
-      linear-gradient(to right, hsl(var(--foreground) / 0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, hsl(var(--foreground) / 0.06) 1px, transparent 1px);
-    background-size: 48px 48px;
-  }
-  .bg-dots {
-    background-image: radial-gradient(hsl(var(--foreground) / 0.12) 1px, transparent 1px);
-    background-size: 20px 20px;
-  }
-  .bg-radial-fade {
-    background: radial-gradient(ellipse at center, transparent 0%, hsl(var(--background)) 75%);
-  }
-  .bg-noise {
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  .gradient-text {
+    background: linear-gradient(135deg, hsl(var(--foreground)) 0%, hsl(var(--primary)) 90%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
   }
 
-  .card-elevated {
-    @apply bg-card border border-border/70 shadow-soft transition-all duration-300;
-  }
-  .card-elevated:hover {
-    @apply shadow-lift -translate-y-0.5 border-primary/40;
+  .kbd {
+    @apply inline-flex items-center justify-center min-w-[1.4rem] h-[1.4rem] px-1 rounded-md
+           border border-border bg-secondary/60 font-mono text-[10px] text-muted-foreground;
   }
 
-  .glass {
-    @apply bg-card/60 backdrop-blur-xl border border-border/60;
-  }
-  .glass-strong {
-    @apply bg-background/80 backdrop-blur-2xl border border-border/70;
-  }
-
-  .bg-ambient {
-    background:
-      radial-gradient(1000px 700px at 12% -10%, hsl(var(--primary) / 0.10), transparent 60%),
-      radial-gradient(900px 600px at 100% 0%, hsl(var(--info) / 0.09), transparent 60%),
-      radial-gradient(800px 500px at 50% 110%, hsl(268 70% 55% / 0.08), transparent 60%);
+  .grain {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.45 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   }
 
   .prose-lesson {
@@ -223,31 +164,23 @@
     max-width: 68ch;
   }
   .prose-lesson p { @apply mb-5; }
-  .prose-lesson h2 { @apply font-serif text-3xl md:text-4xl mt-14 mb-4 text-foreground tracking-tight; }
-  .prose-lesson h3 { @apply text-xl font-semibold mt-10 mb-3 text-foreground tracking-tight; }
+  .prose-lesson h2 { @apply font-serif text-3xl md:text-4xl mt-14 mb-4 text-foreground; }
+  .prose-lesson h3 { @apply text-xl font-semibold mt-10 mb-3 text-foreground; }
   .prose-lesson ul { @apply my-5 space-y-2 pl-5 list-disc marker:text-primary/70; }
   .prose-lesson ol { @apply my-5 space-y-2 pl-5 list-decimal marker:text-muted-foreground; }
   .prose-lesson strong { @apply text-foreground font-semibold; }
-  .prose-lesson a { @apply text-primary underline underline-offset-4 decoration-primary/30 hover:decoration-primary transition-colors; }
+  .prose-lesson a { @apply text-primary underline underline-offset-4 decoration-primary/30 hover:decoration-primary; }
   .prose-lesson code:not(pre code) {
     @apply font-mono text-[0.88em] px-1.5 py-0.5 rounded-md bg-secondary text-foreground;
   }
 
-  .animate-fade-in { animation: fadeIn 0.5s ease-out forwards; }
-  .animate-slide-up { animation: slideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-  .animate-blob { animation: blob 18s ease-in-out infinite; }
+  @keyframes reveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .animate-reveal { animation: reveal 0.5s cubic-bezier(0.22,1,0.36,1) both; }
 
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-  @keyframes slideUp {
-    from { opacity: 0; transform: translateY(14px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes blob {
-    0%, 100% { transform: translate(0,0) scale(1); }
-    33% { transform: translate(30px,-20px) scale(1.05); }
-    66% { transform: translate(-20px,20px) scale(0.97); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
   }
 }
