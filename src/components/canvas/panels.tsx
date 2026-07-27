@@ -49,9 +49,9 @@ function Today() {
   return (
     <div>
       <PanelHeader
-        eyebrow="Maanta"
-        title="Maanta la baranayo."
-        sub="Hal fikrad, hal cheat, hal su'aal. Bilow deggan; bar wax yar; ku noqo berrito."
+        eyebrow="Today"
+        title="Today's focus."
+        sub="One idea, one cheat sheet, one question. Start calm, learn a little, come back tomorrow."
       />
 
       <div className="grid grid-cols-12 gap-4">
@@ -65,7 +65,7 @@ function Today() {
               <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-primary/10 text-primary font-mono uppercase tracking-wider text-[10px]">
                 <Sparkles className="h-3 w-3" /> {featured.category}
               </span>
-              <span className="inline-flex items-center gap-1"><Clock className="h-3 w-3" /> {featured.minutes} daq</span>
+              <span className="inline-flex items-center gap-1"><Clock className="h-3 w-3" /> {featured.minutes} min</span>
             </div>
             <h2 className="font-serif text-3xl md:text-4xl leading-tight mb-4 text-balance group-hover:text-primary transition-colors">
               {featured.title}
@@ -74,7 +74,7 @@ function Today() {
               {featured.summary}
             </p>
             <div className="mt-6 inline-flex items-center gap-1.5 text-sm text-primary">
-              Bilow akhrinta <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              Start reading <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </div>
           </Link>
         </motion.div>
@@ -85,7 +85,7 @@ function Today() {
           className="col-span-12 lg:col-span-4 lifted p-6 flex flex-col justify-between"
         >
           <div>
-            <div className="text-[11px] font-mono uppercase tracking-[0.18em] text-muted-foreground mb-3">Odhaah</div>
+            <div className="text-[11px] font-mono uppercase tracking-[0.18em] text-muted-foreground mb-3">Quote</div>
             <p className="font-serif italic text-xl leading-snug text-foreground/85">
               “Xogtu ma leh ra'yi — waxay leedahay saf. Su'aashaadu ayaa u saarta erey.”
             </p>
@@ -127,7 +127,7 @@ function Today() {
 
       {/* Track shortcuts */}
       <div className="mt-10">
-        <div className="text-[11px] font-mono uppercase tracking-[0.18em] text-muted-foreground mb-3">Waddooyinka</div>
+        <div className="text-[11px] font-mono uppercase tracking-[0.18em] text-muted-foreground mb-3">Tracks</div>
         <div className="flex flex-wrap gap-2">
           {(
             [
@@ -169,9 +169,9 @@ function Notes() {
   return (
     <div>
       <PanelHeader
-        eyebrow="Qoraallo"
-        title="Qoraallo gaagaaban, xisaab dheer."
-        sub="5 daqiiqo hal fikrad. Fahmid, tusaale, khalad-caadi, iyo layli."
+        eyebrow="Notes"
+        title="Short notes, long thinking."
+        sub="One idea in 5 minutes — definition, example, common mistake, and a practice prompt."
       />
 
       <div className="flex flex-col md:flex-row gap-3 mb-6">
@@ -180,7 +180,7 @@ function Notes() {
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Raadi qoraal…"
+            placeholder="Search notes…"
             className="w-full h-10 pl-9 pr-3 rounded-lg bg-secondary/40 border border-border/60 text-sm focus:outline-none focus:border-primary/50"
           />
         </div>
@@ -211,7 +211,7 @@ function Notes() {
           >
             <div className="flex items-center justify-between text-[11px] text-muted-foreground mb-2 font-mono">
               <span>{n.category}</span>
-              <span>{n.minutes} daq</span>
+              <span>{n.minutes} min</span>
             </div>
             <div className="font-serif text-xl leading-snug mb-2 group-hover:text-primary transition-colors text-balance">
               {n.title}
@@ -221,7 +221,7 @@ function Notes() {
         ))}
         {filtered.length === 0 && (
           <div className="col-span-full text-center py-16 text-muted-foreground text-sm">
-            Wax lama helin. Isku day erey kale.
+            No results. Try another word.
           </div>
         )}
       </div>
@@ -238,8 +238,8 @@ function Cheats() {
     <div>
       <PanelHeader
         eyebrow="Cheat sheets"
-        title="Hal bog. Dhammaan waxa aad u baahatay."
-        sub="Reference cards degdeg ah oo SQL, Pandas, Excel, DAX iyo Git ah."
+        title="One page. Everything you need."
+        sub="Fast reference cards for SQL, Pandas, Excel, DAX and Git."
       />
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
         {cheatsheets.map((c) => (
@@ -250,7 +250,7 @@ function Cheats() {
             </div>
             <p className="text-sm text-muted-foreground text-pretty">{c.summary}</p>
             <div className="mt-4 flex items-center gap-1.5 text-xs text-muted-foreground">
-              <BookOpen className="h-3 w-3" /> {c.sections.length} qaybood
+              <BookOpen className="h-3 w-3" /> {c.sections.length} sections
             </div>
           </Link>
         ))}
@@ -264,12 +264,12 @@ function Cheats() {
  * ============================================================ */
 
 const TRACK_META: Record<string, { label: string; cat: NoteCategory | string; blurb: string; icon: any }> = {
-  sql: { label: "SQL", cat: "SQL", blurb: "Afka xogta. Ka bilow SELECT, gaar RANK() OVER (…).", icon: Database },
-  python: { label: "Python", cat: "Python", blurb: "Pandas, NumPy, iyo automation maalinle.", icon: Code2 },
-  excel: { label: "Excel", cat: "Excel", blurb: "Formulas, PivotTables, iyo Power Query.", icon: Sheet },
-  powerbi: { label: "Power BI", cat: "Power BI", blurb: "DAX, model, iyo dashboard-yo hufan.", icon: BarChart3 },
-  stats: { label: "Statistics", cat: "Statistics", blurb: "Celceli, kala-firdhis, hypothesis testing.", icon: Sigma },
-  ml: { label: "Machine Learning", cat: "Machine Learning", blurb: "Pipeline, model evaluation, iyo bias/variance.", icon: Sparkles },
+  sql: { label: "SQL", cat: "SQL", blurb: "The language of data. Start with SELECT, master RANK() OVER (…).", icon: Database },
+  python: { label: "Python", cat: "Python", blurb: "Pandas, NumPy, and everyday automation.", icon: Code2 },
+  excel: { label: "Excel", cat: "Excel", blurb: "Formulas, PivotTables, and Power Query.", icon: Sheet },
+  powerbi: { label: "Power BI", cat: "Power BI", blurb: "DAX, data models, and clean dashboards.", icon: BarChart3 },
+  stats: { label: "Statistics", cat: "Statistics", blurb: "Averages, distributions, and hypothesis testing.", icon: Sigma },
+  ml: { label: "Machine Learning", cat: "Machine Learning", blurb: "Pipelines, model evaluation, and bias/variance.", icon: Sparkles },
 };
 
 function TrackFactory(id: string) {
@@ -287,27 +287,27 @@ function TrackFactory(id: string) {
             <Icon className="h-6 w-6 text-primary" strokeWidth={1.75} />
           </div>
           <div>
-            <div className="text-[11px] font-mono uppercase tracking-[0.18em] text-muted-foreground mb-2">Waddo</div>
+            <div className="text-[11px] font-mono uppercase tracking-[0.18em] text-muted-foreground mb-2">Track</div>
             <h1 className="font-serif text-5xl md:text-6xl leading-[0.95]">{meta.label}</h1>
             <p className="mt-3 text-muted-foreground max-w-2xl">{meta.blurb}</p>
           </div>
         </div>
 
         <div className="flex flex-wrap gap-2 mb-8">
-          <StatChip n={trackNotes.length} label="qoraal" />
-          <StatChip n={trackCheats.length} label="cheat sheet" />
-          <StatChip n={trackInterview?.questions.length ?? 0} label="su'aal interview" />
+          <StatChip n={trackNotes.length} label="notes" />
+          <StatChip n={trackCheats.length} label="cheat sheets" />
+          <StatChip n={trackInterview?.questions.length ?? 0} label="interview questions" />
         </div>
 
         <section className="mb-10">
-          <div className="text-[11px] font-mono uppercase tracking-[0.18em] text-muted-foreground mb-3">Qoraallo</div>
+          <div className="text-[11px] font-mono uppercase tracking-[0.18em] text-muted-foreground mb-3">Notes</div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {trackNotes.length ? trackNotes.map((n) => (
               <Link key={n.slug} to={`/read/note/${n.slug}`} className="group matte p-5 hover-lift">
                 <div className="font-serif text-lg leading-snug mb-1 group-hover:text-primary transition-colors">{n.title}</div>
                 <p className="text-sm text-muted-foreground line-clamp-2">{n.summary}</p>
               </Link>
-            )) : <EmptyRow>Qoraallo waddadan ah hadda lama diyaarin.</EmptyRow>}
+            )) : <EmptyRow>No notes for this track yet.</EmptyRow>}
           </div>
         </section>
 
@@ -327,7 +327,7 @@ function TrackFactory(id: string) {
 
         {trackInterview && (
           <section>
-            <div className="text-[11px] font-mono uppercase tracking-[0.18em] text-muted-foreground mb-3">Su'aalaha interview-ka</div>
+            <div className="text-[11px] font-mono uppercase tracking-[0.18em] text-muted-foreground mb-3">Interview questions</div>
             <div className="matte divide-y divide-border/50">
               {trackInterview.questions.slice(0, 5).map((qa, i) => (
                 <details key={i} className="group p-4">
@@ -367,8 +367,8 @@ function Interview() {
     <div>
       <PanelHeader
         eyebrow="Interview"
-        title="Su'aal. Fikir. Muuji."
-        sub="Space si aad u muujiso jawaabta · ← → si aad u wareegto."
+        title="Ask. Think. Reveal."
+        sub="Space to reveal the answer · ← → to move between cards."
       />
 
       <div className="lifted p-8 md:p-14 min-h-[320px] relative">
@@ -390,10 +390,10 @@ function Interview() {
 
         <div className="mt-8 flex items-center gap-2 flex-wrap">
           <button onClick={() => setReveal((r) => !r)} className="h-9 px-4 rounded-md bg-primary text-primary-foreground text-sm font-medium">
-            {reveal ? "Qari jawaab" : "Muuji jawaab"} <span className="kbd ml-2">Sp</span>
+            {reveal ? "Hide answer" : "Reveal answer"} <span className="kbd ml-2">Sp</span>
           </button>
-          <button onClick={prev} className="h-9 px-3 rounded-md border border-border bg-secondary/40 text-sm text-muted-foreground hover:text-foreground">← Hore</button>
-          <button onClick={next} className="h-9 px-3 rounded-md border border-border bg-secondary/40 text-sm text-muted-foreground hover:text-foreground">Xiga →</button>
+          <button onClick={prev} className="h-9 px-3 rounded-md border border-border bg-secondary/40 text-sm text-muted-foreground hover:text-foreground">← Prev</button>
+          <button onClick={next} className="h-9 px-3 rounded-md border border-border bg-secondary/40 text-sm text-muted-foreground hover:text-foreground">Next →</button>
         </div>
       </div>
 
@@ -435,9 +435,9 @@ function Glossary() {
   return (
     <div>
       <PanelHeader
-        eyebrow="Erey-bixin"
-        title="A–Z ereyada farsamada."
-        sub="Sharaxaad Soomaali ah oo kooban, oo tusaale la socda."
+        eyebrow="Glossary"
+        title="A–Z of the terms."
+        sub="Short definitions with a quick example — English terms, Somali context."
       />
 
       <div className="grid grid-cols-12 gap-4">
@@ -448,7 +448,7 @@ function Glossary() {
               <input
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
-                placeholder="Raadi erey…"
+                placeholder="Search term…"
                 className="w-full h-9 pl-9 pr-3 rounded-md bg-secondary/40 border border-border/60 text-sm focus:outline-none focus:border-primary/50"
               />
             </div>
@@ -473,7 +473,7 @@ function Glossary() {
             </div>
           ))}
           {filtered.length === 0 && (
-            <div className="py-16 text-center text-sm text-muted-foreground">Erey lama helin.</div>
+            <div className="py-16 text-center text-sm text-muted-foreground">No terms found.</div>
           )}
         </div>
       </div>

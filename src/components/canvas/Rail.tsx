@@ -4,8 +4,8 @@ import { usePanel, type PanelId } from "@/hooks/use-panel";
 import { cn } from "@/lib/utils";
 
 const ITEMS: { id: PanelId; label: string; icon: any; group?: "hub" | "track" | "ref" }[] = [
-  { id: "today", label: "Maanta", icon: Home, group: "hub" },
-  { id: "notes", label: "Qoraallo", icon: FileText, group: "hub" },
+  { id: "today", label: "Today", icon: Home, group: "hub" },
+  { id: "notes", label: "Notes", icon: FileText, group: "hub" },
   { id: "cheats", label: "Cheat sheets", icon: BookOpen, group: "hub" },
   { id: "sql", label: "SQL", icon: Database, group: "track" },
   { id: "python", label: "Python", icon: Code2, group: "track" },
@@ -14,7 +14,7 @@ const ITEMS: { id: PanelId; label: string; icon: any; group?: "hub" | "track" | 
   { id: "stats", label: "Statistics", icon: Sigma, group: "track" },
   { id: "ml", label: "ML / AI", icon: Sparkles, group: "track" },
   { id: "interview", label: "Interview", icon: MessageSquare, group: "ref" },
-  { id: "glossary", label: "Erey-bixin", icon: Type, group: "ref" },
+  { id: "glossary", label: "Glossary", icon: Type, group: "ref" },
 ];
 
 export function Rail() {
