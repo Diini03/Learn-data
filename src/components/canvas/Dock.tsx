@@ -78,7 +78,7 @@ export function Dock({ onOpenSearch }: { onOpenSearch: () => void }) {
         <button
           onClick={surprise}
           className="hidden sm:inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md border border-border/50 bg-secondary/30 text-xs text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors"
-          title="Qoraal random (R)"
+          title="Random note (R)"
         >
           <Shuffle className="h-3.5 w-3.5" />
           <span className="kbd !min-w-0 !h-4 !text-[9px]">R</span>
@@ -88,7 +88,7 @@ export function Dock({ onOpenSearch }: { onOpenSearch: () => void }) {
         <button
           onClick={toggle}
           className="h-8 w-8 grid place-items-center rounded-md border border-border/50 bg-secondary/30 text-muted-foreground hover:text-foreground transition-colors"
-          title="Beddel muuqaal"
+          title="Toggle theme"
         >
           {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
         </button>
@@ -99,7 +99,7 @@ export function Dock({ onOpenSearch }: { onOpenSearch: () => void }) {
           className="inline-flex items-center gap-2 h-8 px-3 rounded-md bg-primary/90 hover:bg-primary text-primary-foreground text-xs font-medium transition-colors"
         >
           <Search className="h-3.5 w-3.5" />
-          <span>Raadi</span>
+          <span>Search</span>
           <span className="inline-flex items-center gap-0.5 opacity-70">
             <Command className="h-3 w-3" />K
           </span>

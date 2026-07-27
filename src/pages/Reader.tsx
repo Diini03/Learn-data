@@ -35,18 +35,18 @@ function NoteView({ slug }: { slug: string }) {
         <meta name="description" content={note.summary} />
         <link rel="canonical" href={`https://learndata.diinikahiye.online/read/note/${note.slug}`} />
       </Helmet>
-      <TopBar label="Ku noqo canvas" to="/#notes" />
+      <TopBar label="Back to canvas" to="/#notes" />
       <article className="mx-auto max-w-3xl px-6 py-14">
         <div className="flex items-center gap-3 mb-5 text-xs text-muted-foreground">
           <span className="px-2 py-0.5 rounded-full bg-primary/10 text-primary font-mono uppercase text-[10px] tracking-wider">{note.category}</span>
-          <span className="inline-flex items-center gap-1 font-mono"><Clock className="h-3 w-3" /> {note.minutes} daq</span>
+          <span className="inline-flex items-center gap-1 font-mono"><Clock className="h-3 w-3" /> {note.minutes} min</span>
           <span>· {note.updated}</span>
         </div>
         <h1 className="font-serif text-4xl md:text-5xl leading-[1.05] mb-4 text-balance">{note.title}</h1>
         <p className="text-lg text-muted-foreground leading-relaxed text-pretty">{note.summary}</p>
 
         <section className="mt-12">
-          <h2 className="font-serif text-2xl mb-3">Qeexid</h2>
+          <h2 className="font-serif text-2xl mb-3">Definition</h2>
           <p className="prose-lesson">{note.definition}</p>
         </section>
 
@@ -56,7 +56,7 @@ function NoteView({ slug }: { slug: string }) {
         </section>
 
         <section className="mt-10 lifted p-6">
-          <div className="flex items-center gap-2 mb-4 text-sm font-semibold"><Lightbulb className="h-4 w-4 text-primary" /> Xusuusin muhiim ah</div>
+          <div className="flex items-center gap-2 mb-4 text-sm font-semibold"><Lightbulb className="h-4 w-4 text-primary" /> Key points</div>
           <ul className="space-y-2.5">
             {note.importantNotes.map((it, i) => (
               <li key={i} className="flex gap-3 text-[15px] leading-relaxed text-foreground/85">
@@ -67,7 +67,7 @@ function NoteView({ slug }: { slug: string }) {
         </section>
 
         <section className="mt-6 matte p-6 border-destructive/30 bg-destructive/[0.04]">
-          <div className="flex items-center gap-2 mb-4 text-sm font-semibold"><AlertTriangle className="h-4 w-4 text-destructive" /> Qaladaadka caadiga ah</div>
+          <div className="flex items-center gap-2 mb-4 text-sm font-semibold"><AlertTriangle className="h-4 w-4 text-destructive" /> Common mistakes</div>
           <ul className="space-y-2.5">
             {note.commonMistakes.map((it, i) => (
               <li key={i} className="text-[15px] leading-relaxed text-foreground/85 flex gap-3">
@@ -78,13 +78,13 @@ function NoteView({ slug }: { slug: string }) {
         </section>
 
         <section className="mt-6 matte p-6 border-primary/30 bg-primary/[0.04]">
-          <div className="text-xs font-semibold uppercase tracking-widest text-primary mb-2">Su'aal la ku dhaqmaayo</div>
+          <div className="text-xs font-semibold uppercase tracking-widest text-primary mb-2">Practice prompt</div>
           <p className="text-[16px] leading-relaxed">{note.practice}</p>
         </section>
 
         {related.length > 0 && (
           <section className="mt-14 pt-10 border-t border-border/60">
-            <h2 className="font-serif text-2xl mb-5">Qoraallo la xiriira</h2>
+            <h2 className="font-serif text-2xl mb-5">Related notes</h2>
             <div className="grid gap-3 sm:grid-cols-2">
               {related.map((r) => (
                 <Link key={r.slug} to={`/read/note/${r.slug}`} className="matte p-4 hover-lift">
@@ -110,7 +110,7 @@ function CheatView({ slug }: { slug: string }) {
         <meta name="description" content={c.summary} />
         <link rel="canonical" href={`https://learndata.diinikahiye.online/read/cheat/${c.slug}`} />
       </Helmet>
-      <TopBar label="Ku noqo canvas" to="/#cheats" />
+      <TopBar label="Back to canvas" to="/#cheats" />
       <div className="mx-auto max-w-5xl px-6 py-14">
         <header className="mb-10 max-w-3xl">
           <div className="text-[11px] font-mono uppercase tracking-[0.18em] text-primary mb-3">{c.category} · Cheat sheet</div>
