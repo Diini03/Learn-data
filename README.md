@@ -1,4 +1,4 @@
-# LearnData
+# LearnData !
 
 > Xarunta ugu weyn ee cilmiga xogta ee Soomaaliyeed — SQL, Python, Excel, Power BI, Statistics iyo Machine Learning.
 
