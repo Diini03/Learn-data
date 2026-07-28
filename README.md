@@ -4,7 +4,7 @@
 
 **Demo → [learndata.diinikahiye.online](https://learndata.diinikahiye.online)**
 
-LearnData waa Web aqooneed loogu talagalay ardayda Soomaaliyeed ee doonaya inay bartaan (Data Analysis) cilmiga xogta. Halkii aad ku baran lahayd fasal video ah oo dhaadheer, LearnData wuxuu kuu bixiyaa qoraallo gaagaaban, cheat sheets, mashaariic, iyo su'aalo interview — dhammaan si Soomaali ah oo la fahmi karo.
+LearnData waa Web aqooneed loogu talagalay ardayda Soomaaliyeed ee doonaya inay bartaan (Data Analysis) cilmiga xogta. Halkii aad ku baran lahayd fasal video ah oo dhaadheer, LearnData wuxuu kuu bixiyaa qoraallo gaagaaban, cheat sheets, mashaariic, iyo su'aalo interview — dhammaan si Soomaali ah oo la fahmi karo
 
 ## Muhiimadaha
 
