@@ -35,7 +35,7 @@ function NoteView({ slug }: { slug: string }) {
         <meta name="description" content={note.summary} />
         <link rel="canonical" href={`https://learndata.diinikahiye.online/read/note/${note.slug}`} />
       </Helmet>
-      <TopBar label="Back to canvas" to="/#notes" />
+      <TopBar label="Back home" to="/notes" />
       <article className="mx-auto max-w-3xl px-6 py-14">
         <div className="flex items-center gap-3 mb-5 text-xs text-muted-foreground">
           <span className="px-2 py-0.5 rounded-full bg-primary/10 text-primary font-mono uppercase text-[10px] tracking-wider">{note.category}</span>
@@ -110,7 +110,7 @@ function CheatView({ slug }: { slug: string }) {
         <meta name="description" content={c.summary} />
         <link rel="canonical" href={`https://learndata.diinikahiye.online/read/cheat/${c.slug}`} />
       </Helmet>
-      <TopBar label="Back to canvas" to="/#cheats" />
+      <TopBar label="Back home" to="/cheatsheets" />
       <div className="mx-auto max-w-5xl px-6 py-14">
         <header className="mb-10 max-w-3xl">
           <div className="text-[11px] font-mono uppercase tracking-[0.18em] text-primary mb-3">{c.category} · Cheat sheet</div>
