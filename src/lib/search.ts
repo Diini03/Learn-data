@@ -30,25 +30,25 @@ export function useSearch(query: string): SearchResult[] {
     }
     for (const p of paths) {
       if (p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q))
-        r.push({ kind: "Mowduuc", title: p.title, subtitle: p.subtitle, href: `/#${p.slug === "power-bi" ? "powerbi" : p.slug === "statistics" ? "stats" : p.slug}` });
+        r.push({ kind: "Mowduuc", title: p.title, subtitle: p.subtitle, href: `/tracks/${p.slug === "power-bi" ? "powerbi" : p.slug === "statistics" ? "stats" : p.slug}` });
     }
     for (const pr of projects) {
       if (pr.title.toLowerCase().includes(q) || pr.summary.toLowerCase().includes(q))
-        r.push({ kind: "Mashruuc", title: pr.title, subtitle: pr.summary, href: `/#today` });
+        r.push({ kind: "Mashruuc", title: pr.title, subtitle: pr.summary, href: `/` });
     }
     for (const t of interviewTracks) {
       for (const qa of t.questions) {
         if (qa.q.toLowerCase().includes(q))
-          r.push({ kind: "Interview", title: qa.q, subtitle: `${t.title} · ${qa.level}`, href: `/#interview` });
+          r.push({ kind: "Interview", title: qa.q, subtitle: `${t.title} · ${qa.level}`, href: `/interview` });
       }
     }
     for (const t of glossary) {
       if (t.term.toLowerCase().includes(q) || t.definition.toLowerCase().includes(q))
-        r.push({ kind: "Erey", title: t.term, subtitle: t.category, href: `/#glossary` });
+        r.push({ kind: "Erey", title: t.term, subtitle: t.category, href: `/glossary` });
     }
     for (const rs of resources) {
       if (rs.title.toLowerCase().includes(q) || rs.description.toLowerCase().includes(q))
-        r.push({ kind: "Ilaha", title: rs.title, subtitle: rs.kind, href: `/#today` });
+        r.push({ kind: "Ilaha", title: rs.title, subtitle: rs.kind, href: `/` });
     }
     return r.slice(0, 24);
   }, [query]);
