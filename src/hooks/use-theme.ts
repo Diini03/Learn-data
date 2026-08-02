@@ -5,10 +5,10 @@ const STORAGE_KEY = "learndata-theme";
 
 export function useTheme() {
   const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof window === "undefined") return "dark";
+    if (typeof window === "undefined") return "light";
     const stored = window.localStorage.getItem(STORAGE_KEY) as Theme | null;
-    if (stored) return stored;
-    return "dark";
+    if (stored === "light" || stored === "dark") return stored;
+    return "light";
   });
 
   useEffect(() => {

@@ -32,7 +32,7 @@ const COLS = [
 export function SiteFooter() {
   return (
     <footer className="mt-24 border-t border-border/60">
-      <div className="mx-auto max-w-7xl px-5 md:px-8 py-14 grid gap-10 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+      <div className="mx-auto max-w-6xl px-5 md:px-8 py-14 grid gap-10 md:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div>
           <Link to="/" className="flex items-center gap-2.5">
             <span className="h-7 w-7 rounded-lg bg-primary grid place-items-center">
@@ -41,7 +41,7 @@ export function SiteFooter() {
             <span className="font-serif text-xl">LearnData</span>
           </Link>
           <p className="mt-4 text-sm text-muted-foreground max-w-xs text-pretty">
-            Short, practical data lessons — notes, cheat sheets and interview questions in English with Somali context.
+            Short, practical data lessons in simple English — notes, cheat sheets and interview questions.
           </p>
         </div>
 
@@ -62,7 +62,7 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-border/50">
-        <div className="mx-auto max-w-7xl px-5 md:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted-foreground">
+        <div className="mx-auto max-w-6xl px-5 md:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted-foreground">
           <span>© {new Date().getFullYear()} LearnData. All rights reserved.</span>
           <span className="font-mono">Built for learners, not lurkers.</span>
         </div>
