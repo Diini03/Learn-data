@@ -79,7 +79,7 @@ const Landing = () => {
               "radial-gradient(900px 500px at 20% -10%, hsl(var(--primary) / 0.10), transparent 60%), radial-gradient(700px 400px at 90% 0%, hsl(var(--accent) / 0.07), transparent 60%)",
           }}
         />
-        <div className="mx-auto max-w-7xl px-5 md:px-8 pt-16 md:pt-24 pb-14">
+        <div className="mx-auto max-w-6xl px-5 md:px-8 pt-16 md:pt-24 pb-14">
           <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="max-w-3xl">
             <span className="inline-flex items-center gap-2 px-3 h-7 rounded-full border border-border/70 bg-secondary/40 text-[11px] font-mono uppercase tracking-[0.16em] text-muted-foreground">
               <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" /> New notes every week
@@ -124,7 +124,7 @@ const Landing = () => {
 
         {/* Quote strip */}
         <div className="border-y border-border/60 bg-secondary/20">
-          <div className="mx-auto max-w-7xl px-5 md:px-8 py-4 flex items-center gap-3 overflow-hidden">
+          <div className="mx-auto max-w-6xl px-5 md:px-8 py-4 flex items-center gap-3 overflow-hidden">
             <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-muted-foreground shrink-0">Quote</span>
             <AnimatePresence mode="wait">
               <motion.p
@@ -143,7 +143,7 @@ const Landing = () => {
       </section>
 
       {/* Today */}
-      <section className="mx-auto max-w-7xl px-5 md:px-8 py-16">
+      <section className="mx-auto max-w-6xl px-5 md:px-8 py-16">
         <SectionHead eyebrow="Today" title="Today's focus." action={{ to: "/notes", label: "All notes" }} />
         <div className="grid grid-cols-12 gap-4">
           <Link to={`/read/note/${featured.slug}`} className="col-span-12 lg:col-span-8 group block lifted p-8 md:p-10 hover-lift">
@@ -173,7 +173,7 @@ const Landing = () => {
       </section>
 
       {/* Tracks */}
-      <section className="mx-auto max-w-7xl px-5 md:px-8 py-8">
+      <section className="mx-auto max-w-6xl px-5 md:px-8 py-8">
         <SectionHead eyebrow="Tracks" title="Pick your path." />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {TRACKS.map((t, i) => {
@@ -200,7 +200,7 @@ const Landing = () => {
       </section>
 
       {/* Cheat sheets */}
-      <section className="mx-auto max-w-7xl px-5 md:px-8 py-16">
+      <section className="mx-auto max-w-6xl px-5 md:px-8 py-16">
         <SectionHead eyebrow="Cheat sheets" title="One page. Everything you need." action={{ to: "/cheatsheets", label: "All cheat sheets" }} />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {cheatsheets.slice(0, 3).map((c) => (
@@ -217,7 +217,7 @@ const Landing = () => {
       </section>
 
       {/* CTA */}
-      <section className="mx-auto max-w-7xl px-5 md:px-8 pb-8">
+      <section className="mx-auto max-w-6xl px-5 md:px-8 pb-8">
         <div className="lifted p-10 md:p-14 text-center">
           <h2 className="font-serif text-4xl md:text-5xl leading-tight text-balance">Ten minutes a day beats ten hours a month.</h2>
           <p className="mt-4 text-muted-foreground max-w-xl mx-auto text-pretty">

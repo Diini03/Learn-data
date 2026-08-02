@@ -24,7 +24,7 @@ export function SectionPage({ id }: { id: PanelId }) {
       <Helmet>
         <title>{TITLES[id] ?? "LearnData"} — LearnData</title>
       </Helmet>
-      <div className="mx-auto max-w-7xl px-5 md:px-8 py-14">
+      <div className="mx-auto max-w-6xl px-5 md:px-8 py-14">
         <Panel />
       </div>
     </>
