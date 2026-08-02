@@ -56,7 +56,7 @@ export function CommandPalette({ open, setOpen }: { open: boolean; setOpen: (v: 
       <CommandList>
         {!q && (
           <div className="p-6 text-center text-sm text-muted-foreground">
-            Bilow qorista si aad u raadiso qoraallo, cheat sheets, mashaariic, su'aalo interview iyo erey-bixin.
+            Start typing to search notes, cheat sheets, projects, interview questions and glossary terms.
           </div>
         )}
         {q && results.length === 0 && <CommandEmpty>Natiijo lama helin.</CommandEmpty>}
