@@ -87,7 +87,7 @@ function Today() {
           <div>
             <div className="text-[11px] font-mono uppercase tracking-[0.18em] text-muted-foreground mb-3">Quote</div>
             <p className="font-serif italic text-xl leading-snug text-foreground/85">
-              “Xogtu ma leh ra'yi — waxay leedahay saf. Su'aashaadu ayaa u saarta erey.”
+              “Data has no opinion. It only has rows. Your question is what gives it meaning.”
             </p>
           </div>
           <div className="mt-6 text-xs text-muted-foreground">— LearnData</div>
@@ -437,7 +437,7 @@ function Glossary() {
       <PanelHeader
         eyebrow="Glossary"
         title="A–Z of the terms."
-        sub="Short definitions with a quick example — English terms, Somali context."
+        sub="Short, plain-English definitions with a quick example."
       />
 
       <div className="grid grid-cols-12 gap-4">

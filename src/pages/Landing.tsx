@@ -12,11 +12,12 @@ import { glossary } from "@/data/glossary";
 import { useNavigate } from "react-router-dom";
 
 const QUOTES = [
-  "Xogtu waa berriga — haddii aad garan waydo sida loo beerto, midho kama guraysid.",
-  "Aqoonta farsamada laguma bartay casharrada dhaadheer; waa ku-dhaqan maalinle.",
-  "Dashboard-ku ma sheegayo runta — waxaa sheegaya su'aasha aad weyddiisay.",
-  "SQL waa afka xogta — haddii aad ku hadli karto, wax kastaa way suurtogal tahay.",
+  "Data is a field — if you don't know how to farm it, you won't harvest anything.",
+  "You don't learn analysis from long courses. You learn it from small daily practice.",
+  "A dashboard never tells the truth by itself. The question you asked does.",
+  "SQL is the language of data. Once you can speak it, most doors open.",
 ];
+
 
 const TRACKS = [
   { to: "/tracks/sql", label: "SQL", icon: Database, blurb: "Query, join, window functions." },
@@ -65,7 +66,7 @@ const Landing = () => {
         <title>LearnData — Practical data analysis, one note at a time</title>
         <meta
           name="description"
-          content="Short notes, cheat sheets and interview questions for SQL, Python, Excel, Power BI, Statistics and ML — in English with Somali context."
+          content="Short notes, cheat sheets and interview questions for SQL, Python, Excel, Power BI, Statistics and Machine Learning — written in simple English."
         />
       </Helmet>
 

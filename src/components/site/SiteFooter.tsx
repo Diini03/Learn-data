@@ -41,7 +41,7 @@ export function SiteFooter() {
             <span className="font-serif text-xl">LearnData</span>
           </Link>
           <p className="mt-4 text-sm text-muted-foreground max-w-xs text-pretty">
-            Short, practical data lessons — notes, cheat sheets and interview questions in English with Somali context.
+            Short, practical data lessons in simple English — notes, cheat sheets and interview questions.
           </p>
         </div>
 
