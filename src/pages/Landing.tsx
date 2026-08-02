@@ -168,7 +168,7 @@ const Landing = () => {
               <MessageSquare className="h-3.5 w-3.5" /> Interview · {qa.level}
             </div>
             <div className="font-serif text-2xl leading-snug group-hover:text-primary transition-colors">{qa.q}</div>
-            <p className="text-sm text-muted-foreground mt-3 line-clamp-4">{qa.a}</p>
+            <p className="text-sm text-muted-foreground mt-3 line-clamp-4 break-words">{qa.a}</p>
           </Link>
         </div>
       </section>
