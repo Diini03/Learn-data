@@ -8,6 +8,8 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import Landing from "./pages/Landing";
 import { SectionPage, TrackPage } from "./pages/SectionPage";
 import Reader from "./pages/Reader";
+import Learn from "./pages/Learn";
+import PathDetail from "./pages/PathDetail";
 import About from "./pages/About";
 import NotFound from "./pages/NotFound";
 
@@ -23,7 +25,11 @@ const App = () => (
           <Routes>
             <Route element={<SiteLayout />}>
               <Route path="/" element={<Landing />} />
+              <Route path="/learn" element={<Learn />} />
+              <Route path="/learn/:slug" element={<PathDetail />} />
+              <Route path="/learn/:slug/:lesson" element={<PathDetail />} />
               <Route path="/notes" element={<SectionPage id="notes" />} />
+
               <Route path="/cheatsheets" element={<SectionPage id="cheats" />} />
               <Route path="/interview" element={<SectionPage id="interview" />} />
               <Route path="/glossary" element={<SectionPage id="glossary" />} />
