@@ -64,7 +64,7 @@ export default function Learn() {
                       <p className="text-sm text-muted-foreground leading-relaxed text-pretty">{p.description}</p>
                       <div className="mt-5 flex items-center justify-between text-sm">
                         <span className="text-muted-foreground inline-flex items-center gap-1.5">
-                          <BookOpen className="h-3.5 w-3.5" /> {p.lessons.length} lessons
+                          <BookOpen className="h-3.5 w-3.5" /> {p.lessons.length} {p.lessons.length === 1 ? "lesson" : "lessons"}
                         </span>
                         <span className="text-primary inline-flex items-center gap-1">
                           Open <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

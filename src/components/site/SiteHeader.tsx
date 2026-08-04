@@ -43,7 +43,7 @@ export function SiteHeader({ onOpenSearch }: { onOpenSearch: () => void }) {
   return (
     <header className="sticky top-0 z-50">
       <div className="border-b border-border/70 bg-background/80 backdrop-blur-xl">
-        <div className="mx-auto max-w-6xl px-5 md:px-8 h-16 grid grid-cols-[auto_1fr_auto] items-center gap-4">
+        <div className="mx-auto max-w-6xl px-5 md:px-8 h-16 flex items-center justify-between gap-4 relative">
           {/* Brand */}
           <Link to="/" className="flex items-center gap-2.5">
             <span className="h-8 w-8 rounded-xl bg-primary grid place-items-center shadow-soft">
@@ -53,7 +53,7 @@ export function SiteHeader({ onOpenSearch }: { onOpenSearch: () => void }) {
           </Link>
 
           {/* Centered nav */}
-          <nav className="hidden lg:flex items-center justify-center" aria-label="Main">
+          <nav className="hidden lg:flex items-center justify-center absolute left-1/2 -translate-x-1/2" aria-label="Main">
             <div className="flex items-center gap-0.5 rounded-full border border-border bg-secondary/50 p-1">
               {NAV.slice(0, 1).map((l) => (
                 <NavLink key={l.to} to={l.to} className={linkCls}>
