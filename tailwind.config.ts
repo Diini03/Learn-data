@@ -40,8 +40,9 @@ export default {
         sm: "calc(var(--radius) - 8px)",
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-        serif: ["Fraunces", "Iowan Old Style", "Georgia", "serif"],
+        sans: ["DM Sans", "system-ui", "sans-serif"],
+        serif: ["Space Grotesk", "DM Sans", "sans-serif"],
+        display: ["Space Grotesk", "DM Sans", "sans-serif"],
         mono: ["JetBrains Mono", "ui-monospace", "monospace"],
       },
       keyframes: {
