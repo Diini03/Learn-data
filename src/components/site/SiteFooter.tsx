@@ -4,6 +4,7 @@ const COLS = [
   {
     title: "Learn",
     links: [
+      { to: "/learn", label: "Learning path" },
       { to: "/notes", label: "Notes" },
       { to: "/cheatsheets", label: "Cheat sheets" },
       { to: "/interview", label: "Interview" },
