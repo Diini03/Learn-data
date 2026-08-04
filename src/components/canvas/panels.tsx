@@ -15,16 +15,17 @@ import { cn } from "@/lib/utils";
  * ============================================================ */
 
 function PanelHeader({ eyebrow, title, sub }: { eyebrow: string; title: string; sub?: string }) {
+  // Page-level hero lives in SectionPage; this stays as a light section intro.
+  if (!sub) return null;
   return (
-    <header className="mb-8">
-      <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.18em] text-muted-foreground mb-3">
-        <span className="h-1 w-1 rounded-full bg-primary" /> {eyebrow}
-      </div>
-      <h1 className="font-serif text-5xl md:text-6xl leading-[0.95] text-balance">{title}</h1>
-      {sub && <p className="mt-4 text-base text-muted-foreground max-w-2xl text-pretty">{sub}</p>}
+    <header className="mb-8 flex items-center gap-3 text-sm text-muted-foreground">
+      <span className="h-1 w-1 rounded-full bg-primary" />
+      <span className="sr-only">{eyebrow} — {title}. </span>
+      <p className="text-pretty">{sub}</p>
     </header>
   );
 }
+
 
 function StatChip({ n, label }: { n: string | number; label: string }) {
   return (
