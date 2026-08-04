@@ -8,6 +8,8 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import Landing from "./pages/Landing";
 import { SectionPage, TrackPage } from "./pages/SectionPage";
 import Reader from "./pages/Reader";
+import Learn from "./pages/Learn";
+import PathDetail from "./pages/PathDetail";
 import About from "./pages/About";
 import NotFound from "./pages/NotFound";
 
