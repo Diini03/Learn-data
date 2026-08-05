@@ -9,6 +9,10 @@ export const projects: Project[] = [
     skills: ["Excel Tables", "PivotTables", "XLOOKUP", "Slicers"],
     difficulty: "Beginner",
     dataset: "Sample retail orders — 5,000 rows across 12 months.",
+    datasetSlug: "retail-orders",
+    scenario:
+      "A shop chain has four branches. Every Monday the manager asks the same three questions: how much did we sell, where, and what sold best. Right now someone answers by scrolling through a spreadsheet.",
+    tools: ["Excel or Google Sheets"],
     outcome:
       "A single sheet that a sales manager can open on Monday and understand in under a minute.",
     steps: [
@@ -27,6 +31,9 @@ export const projects: Project[] = [
     skills: ["SUMIFS", "Conditional Formatting", "Named Ranges"],
     difficulty: "Beginner",
     dataset: "Departmental budget and monthly actuals for 8 departments.",
+    scenario:
+      "A finance officer needs to tell eight department heads if they are over or under budget. Today she rebuilds the same file by hand every month.",
+    tools: ["Excel"],
     outcome:
       "A tracker that highlights departments over budget in red and under budget in green, with variance in percent.",
     steps: [
@@ -44,6 +51,10 @@ export const projects: Project[] = [
     skills: ["SELECT", "JOIN", "GROUP BY", "Window functions"],
     difficulty: "Intermediate",
     dataset: "Retail sample: orders, customers, products, categories (Postgres or SQLite).",
+    datasetSlug: "retail-orders",
+    scenario:
+      "You just joined a retail company. Your manager gives you database access and says: tell me something I do not know by Friday.",
+    tools: ["PostgreSQL or SQLite", "DBeaver", "Git"],
     outcome:
       "A repository with ten queries, each answering one question, with a comment on the finding.",
     steps: [
@@ -61,6 +72,10 @@ export const projects: Project[] = [
     skills: ["Window functions", "CTEs", "Date logic"],
     difficulty: "Advanced",
     dataset: "Sessions, conversions, and channels for a small e-commerce site.",
+    datasetSlug: "ecommerce-sessions",
+    scenario:
+      "The marketing team wants more budget for ads. Finance wants proof that ads bring sales. Both answers hide in the same session table.",
+    tools: ["PostgreSQL", "dbt (optional)"],
     outcome:
       "A single SQL file that outputs revenue per channel under two attribution models.",
     steps: [
@@ -78,6 +93,10 @@ export const projects: Project[] = [
     skills: ["Pandas", "GroupBy", "Matplotlib"],
     difficulty: "Intermediate",
     dataset: "Synthetic admissions data — 10,000 rows across 2 years.",
+    datasetSlug: "hospital-admissions",
+    scenario:
+      "Beds are full every winter. The hospital board wants to know which departments keep patients longest, and whether the same patients keep coming back.",
+    tools: ["Python", "Pandas", "Jupyter", "Matplotlib"],
     outcome:
       "A notebook that identifies the top three drivers of long stays and produces four clean charts.",
     steps: [
@@ -96,6 +115,10 @@ export const projects: Project[] = [
     skills: ["Power Query", "Data Model", "DAX"],
     difficulty: "Intermediate",
     dataset: "Retail dataset with orders, products, and customer segments.",
+    datasetSlug: "retail-orders",
+    scenario:
+      "The leadership team meets for 30 minutes each month. They need one page that answers: are we growing, is margin healthy, and who are our biggest customers.",
+    tools: ["Power BI Desktop", "Power Query", "DAX"],
     outcome:
       "One page, five visuals, three KPIs, and a slicer for date range. Loads in under a second.",
     steps: [
@@ -105,6 +128,50 @@ export const projects: Project[] = [
       "Design the page — no scrollbars, no visual noise.",
     ],
     pathSlugs: ["power-bi", "portfolio"],
+  },
+  {
+    slug: "churn-early-warning",
+    title: "Churn Early Warning List",
+    summary:
+      "Score paying customers by how likely they are to cancel, then hand the top 50 to the sales team.",
+    skills: ["Pandas", "Feature engineering", "Logistic regression", "Evaluation"],
+    difficulty: "Advanced",
+    dataset: "SaaS subscriptions — 30,000 customers over 3 years.",
+    datasetSlug: "saas-subscriptions",
+    scenario:
+      "A software company loses 3% of customers every month. Sales can call about 50 accounts a week. They need the right 50.",
+    tools: ["Python", "Pandas", "scikit-learn"],
+    outcome:
+      "A ranked list of accounts at risk, plus an honest note on how often the model is wrong.",
+    steps: [
+      "Build features: tenure, plan changes, support tickets, days since last login.",
+      "Split the data by time, not randomly, so you do not learn from the future.",
+      "Train a simple model first. Compare it against 'call the newest accounts'.",
+      "Report precision and recall in plain words, then export the top 50.",
+    ],
+    pathSlugs: ["python", "portfolio"],
+  },
+  {
+    slug: "marketing-spend-report",
+    title: "Weekly Marketing Spend Report",
+    summary:
+      "Turn daily campaign data into a short weekly report with three numbers and one recommendation.",
+    skills: ["Ratios", "Pivot tables", "Charting", "Writing"],
+    difficulty: "Beginner",
+    dataset: "Campaign performance — 18,000 daily rows across 24 months.",
+    datasetSlug: "campaign-performance",
+    scenario:
+      "The head of marketing gets five dashboards and reads none of them. She asked for one short email every Monday instead.",
+    tools: ["Excel or Python", "Any chart tool"],
+    outcome:
+      "A repeatable one-page report: spend, revenue, return on ad spend, and one clear action.",
+    steps: [
+      "Aggregate the daily rows to weeks per campaign.",
+      "Calculate cost per click, cost per conversion and return on ad spend.",
+      "Pick the two campaigns to grow and the one to stop.",
+      "Write four sentences a busy person can read on a phone.",
+    ],
+    pathSlugs: ["excel", "career"],
   },
 ];
 

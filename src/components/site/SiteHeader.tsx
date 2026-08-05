@@ -9,9 +9,10 @@ const NAV = [
   { to: "/learn", label: "Learn" },
   { to: "/notes", label: "Notes" },
   { to: "/cheatsheets", label: "Cheat sheets" },
+  { to: "/datasets", label: "Datasets" },
+  { to: "/projects", label: "Projects" },
   { to: "/interview", label: "Interview" },
   { to: "/glossary", label: "Glossary" },
-  { to: "/about", label: "About" },
 ];
 
 const TRACKS = [

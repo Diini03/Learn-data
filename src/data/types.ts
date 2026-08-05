@@ -62,6 +62,9 @@ export interface Project {
   skills: string[];
   difficulty: "Beginner" | "Intermediate" | "Advanced";
   dataset: string;
+  datasetSlug?: string;
+  scenario?: string;
+  tools?: string[];
   outcome: string;
   steps: string[];
   pathSlugs: PathSlug[];
