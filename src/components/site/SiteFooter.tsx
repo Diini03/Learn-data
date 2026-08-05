@@ -44,7 +44,22 @@ export function SiteFooter() {
           <p className="mt-4 text-sm text-muted-foreground max-w-xs text-pretty">
             Short, practical data lessons in simple English — notes, cheat sheets and interview questions.
           </p>
+          <blockquote className="mt-5 border-l-2 border-primary/50 pl-3 text-sm italic text-foreground/75 max-w-xs text-pretty">
+            “Learn one small thing well today, and tomorrow gets easier.”
+            <span className="mt-1 block not-italic text-xs font-mono uppercase tracking-[0.14em] text-muted-foreground">
+              — Diinikahiye
+            </span>
+          </blockquote>
+          <a
+            href="https://www.diinikahiye.online/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex items-center gap-1.5 text-sm text-primary hover:underline"
+          >
+            Designed &amp; built by Diinikahiye ↗
+          </a>
         </div>
+
 
         {COLS.map((c) => (
           <div key={c.title}>
