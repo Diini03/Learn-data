@@ -1,77 +1,85 @@
-# LearnData !
+# LearnData
 
-> Xarunta ugu weyn ee cilmiga xogta ee Soomaaliyeed — SQL, Python, Excel, Power BI, Statistics iyo Machine Learning...
+> A modern knowledge platform for Data Analysis, Data Science, Machine Learning, AI, SQL, Python, Excel, Power BI and Statistics — written in simple English.
 
-**Demo → [learndata.diinikahiye.online](https://learndata.diinikahiye.online)**
+**Live demo → [learndata.diinikahiye.online](https://learndata.diinikahiye.online)**
 
-LearnData waa Web aqooneed loogu talagalay ardayda Soomaaliyeed ee doonaya inay bartaan (Data Analysis) cilmiga xogta. Halkii aad ku baran lahayd fasal video ah oo dhaadheer, LearnData wuxuu kuu bixiyaa qoraallo gaagaaban, cheat sheets, mashaariic, iyo su'aalo interview — dhammaan si Soomaali ah oo la fahmi karo
+## Overview
 
-## Muhiimadaha
+LearnData is not a course, a blog, or documentation. It is a place you open when you need to understand one thing quickly. Search a topic, read a short explanation with a real business example and working code, then get back to work.
 
-- **Qoraallo gaagaaban** — 3–7 daqiiqo mowduuc walba
-- **Cheat sheets** — reference cards hal bog ah (SQL, Pandas, Excel, DAX, Git, iyo kuwo kale)
-- **Mowduucyada waaweyn** — SQL · Python · Excel · Power BI · Statistics · Machine Learning
-- **Projects dhab ah** — dataset, workflow iyo natiijo la filayo
-- **Su'aalaha interview-ka** — kala heer ah, jawaab kooban
-- **Erey-bixin dhamaystiran** — ereyada farsamada oo Soomaali ah loo sharaxay
-- **Raadin degdeg ah** — `⌘K` / `Ctrl+K` ku raadi wax kasta
-- **Light iyo Dark mode**
+Every page is written for someone who is learning English and data analysis at the same time: short sentences, no jargon, and hard words explained the first time they appear.
 
-## Tech Stack
+## Features
 
-| Layer      | Tools                                         |
-|------------|-----------------------------------------------|
-| Framework  | React 18 · Vite 5 · TypeScript 5              |
-| Styling    | Tailwind CSS v3 · shadcn/ui · Radix           |
-| Routing    | React Router 6                                |
-| Head       | react-helmet-async                            |
-| Charts     | Recharts                                      |
-| Icons      | lucide-react                                  |
-| Fonts      | Instrument Serif · Inter · JetBrains Mono     |
+- **Global search (⌘K / Ctrl+K)** — finds notes, topics, cheat sheets, projects, datasets, glossary terms, interview questions and resources, grouped by category.
+- **Knowledge notes** — 3–7 minute reads with a summary, definition, business example, code, common mistakes and a practice question.
+- **Cheat sheets** — one-page references for SQL, Pandas, NumPy, Excel, DAX, Git, Markdown and regular expressions.
+- **Dataset library** — practice data grouped by industry, each with column meanings, suggested analysis, useful charts and project ideas.
+- **Project library** — every project has a business scenario, dataset, workflow, recommended tools and an expected result.
+- **Interview preparation** — short, practical answers for SQL, Python, Excel, Power BI, statistics, machine learning and behavioural questions.
+- **Glossary** — technical terms explained plainly, with examples.
+- **Learning roadmap** — three stages from beginner to job-ready.
+- **Light and dark themes**, responsive layouts, and accessible colours.
 
-## Qaab-dhismeedka Faylasha
+## Technology stack
+
+| Layer     | Tools                                    |
+| --------- | ---------------------------------------- |
+| Framework | React 18 · Vite 5 · TypeScript 5         |
+| Styling   | Tailwind CSS v3 · shadcn/ui · Radix      |
+| Routing   | React Router 6                           |
+| Motion    | Framer Motion                            |
+| Head      | react-helmet-async                       |
+| Charts    | Recharts                                 |
+| Icons     | lucide-react                             |
+| Fonts     | Space Grotesk · DM Sans · JetBrains Mono |
+
+## Folder structure
 
 ```
 src/
 ├── components/
-│   ├── brand/          Logo, BackgroundMesh
-│   ├── content/        LessonRenderer, CodeBlock, Callout, Charts
-│   ├── layout/         SiteLayout, SiteHeader, SiteFooter
-│   ├── search/         CommandPalette (⌘K)
-│   └── ui/             shadcn primitives
-├── data/               notes, cheatsheets, interview, glossary, projects
-├── hooks/              useTheme, useScrollReveal
-├── lib/                search, utils
-├── pages/              Home, NotesIndex, NoteDetail, CheatsheetsIndex,
-│                       CheatsheetDetail, TopicHub, InterviewIndex,
-│                       Projects, Glossary, Roadmap, About
-└── index.css           Design tokens
+│   ├── brand/     Logo
+│   ├── canvas/    Section panels (notes, cheats, interview, glossary, tracks)
+│   ├── content/   CodeBlock, Callout, Badge
+│   ├── layout/    Container
+│   ├── search/    CommandPalette (⌘K)
+│   ├── site/      SiteHeader, SiteFooter, SiteLayout
+│   └── ui/        shadcn primitives
+├── data/          notes, cheatsheets, interview, glossary, paths,
+│                  projects, datasets, resources, tools, updates
+├── hooks/         use-theme, use-panel, use-streak, use-scroll-reveal
+├── lib/           search, utils
+├── pages/         Landing, Learn, PathDetail, Datasets, Projects,
+│                  SectionPage, Reader, About, NotFound
+└── index.css      Design tokens
 ```
 
 ## Installation
 
 ```bash
 npm install
-npm run dev     # port 8080
+npm run dev     # http://localhost:8080
 npm run build
 ```
 
 ## Roadmap
 
-- [ ] MDX authoring workflow ee qoraallada
-- [ ] Ku darista mowduucyo cusub: NLP, Deep Learning, Time Series
-- [ ] Progress-ka gaarka ah (local storage)
-- [ ] Community contributions
-- [ ] i18n scaffolding — English mirror
+- [ ] Downloadable CSV files for every dataset page
+- [ ] More visual explainers: flowcharts, decision trees, comparison tables
+- [ ] Saved progress and bookmarks in local storage
+- [ ] Companion tools: ChartWorld, NadiifiData, XogArag
+- [ ] Community contributions for notes and cheat sheets
 
 ## Contributing
 
-Waan soo dhaweynayaa qoraallo iyo koodh cusub. Qor qoraal cusub oo ku dar `src/data/notes.ts`, ama saxid qorista jirta. Ilaaliso codka: qof khibrad leh oo Soomaali ah oo qof kale wax baraya.
+New notes and corrections are welcome. Add a note to `src/data/notes.ts`, a dataset to `src/data/datasets.ts`, or a project to `src/data/projects.ts`. Keep the voice consistent: an experienced analyst explaining one idea to a beginner, in short sentences.
 
 ## License
 
 MIT
 
-## Domain
+## Author
 
-Prod: **learndata.diinikahiye.online**
+Built by [Diinikahiye](https://www.diinikahiye.online/).
