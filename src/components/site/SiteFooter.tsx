@@ -26,6 +26,8 @@ const COLS = [
       { to: "/tracks/stats", label: "Statistics" },
       { to: "/tracks/ml", label: "ML / AI" },
       { to: "/about", label: "About" },
+      { to: "https://www.diinikahiye.online/", label: "Portfolio ↗", external: true },
+
     ],
   },
 ];
