@@ -12,11 +12,12 @@ const COLS = [
     ],
   },
   {
-    title: "Tracks",
+    title: "Practice",
     links: [
+      { to: "/datasets", label: "Datasets" },
+      { to: "/projects", label: "Projects" },
       { to: "/tracks/sql", label: "SQL" },
       { to: "/tracks/python", label: "Python" },
-      { to: "/tracks/excel", label: "Excel" },
       { to: "/tracks/powerbi", label: "Power BI" },
     ],
   },
