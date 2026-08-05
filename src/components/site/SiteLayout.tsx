@@ -13,6 +13,12 @@ export function SiteLayout() {
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
   }, [pathname]);
 
+  useEffect(() => {
+    const h = () => setOpen(true);
+    window.addEventListener("learndata:search", h);
+    return () => window.removeEventListener("learndata:search", h);
+  }, []);
+
   return (
     <div className="min-h-dvh bg-background text-foreground flex flex-col">
       <a
